@@ -8,12 +8,19 @@ import {
 import { inject } from '@angular/core';
 import { AuthStore, AuthStoreInstance } from '../../store/auth.store';
 import { BehaviorSubject, catchError, filter, Observable, switchMap, take, throwError } from 'rxjs';
-import { AUTH_ENDPOINTS } from '../../auth-api-endpoints';
 import { LoginResponseDto } from '@ombro/shared/data-access/api-client';
 import { Router } from '@angular/router';
 import { AUTH_PAGE_PATHS } from '@ombro/admin-panel/app/features/auth/auth-paths';
 
+const AUTH_ENDPOINTS = {
+  LOGIN: 'login',
+  REFRESH_TOKEN: 'refresh',
+} as const;
 const refreshTokenSubject = new BehaviorSubject<string | null>(null);
+
+function addTokenHeader(request: HttpRequest<unknown>, token: string): HttpRequest<unknown> {
+  return request.clone({ setHeaders: { Authorization: `Bearer ${token}` } });
+}
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authStore = inject(AuthStore);
@@ -63,8 +70,4 @@ function handle401Error(
       switchMap((newToken) => next(addTokenHeader(request, newToken))),
     );
   }
-}
-
-function addTokenHeader(request: HttpRequest<unknown>, token: string): HttpRequest<unknown> {
-  return request.clone({ setHeaders: { Authorization: `Bearer ${token}` } });
 }

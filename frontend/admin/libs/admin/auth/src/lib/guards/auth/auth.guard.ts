@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { AuthStore } from '../../store/auth.store';
-import { AUTH_ENDPOINTS, AUTH_ROUTE_PREFIX } from '../../auth-api-endpoints';
+import { AUTH_PAGE_PATHS, AUTH_PATH_SLUG } from '@ombro/admin-panel/app/features/auth/auth-paths';
 
 export const authGuard: CanActivateFn = (route, state) => {
   const store = inject(AuthStore);
@@ -10,6 +10,6 @@ export const authGuard: CanActivateFn = (route, state) => {
   if (store.accessToken().token && !store.isAccessTokenExpired()) {
     return true;
   } else {
-    return router.parseUrl(AUTH_ROUTE_PREFIX + AUTH_ENDPOINTS.LOGIN);
+    return router.parseUrl(AUTH_PATH_SLUG + AUTH_PAGE_PATHS.LOGIN);
   }
 };
