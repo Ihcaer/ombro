@@ -11,6 +11,7 @@ import { BehaviorSubject, catchError, filter, Observable, switchMap, take, throw
 import { LoginResponseDto } from '@ombro/shared/data-access/api-client';
 import { Router } from '@angular/router';
 import { AUTH_PAGE_PATHS } from '@ombro/admin-panel/app/features/auth/auth-paths';
+import { AUTH_CONFIG } from '../../auth.token';
 
 const AUTH_ENDPOINTS = {
   LOGIN: 'login',
@@ -25,8 +26,13 @@ function addTokenHeader(request: HttpRequest<unknown>, token: string): HttpReque
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authStore = inject(AuthStore);
   const router = inject(Router);
+  const authConfig = inject(AUTH_CONFIG, { optional: true });
 
-  const token = authStore.accessToken().token;
+  const isBypassActive = authConfig?.bypassAuth ?? false;
+
+  const rawToken = authStore.accessToken().token;
+  const token = isBypassActive && !rawToken ? 'dev-bypass-token' : rawToken;
+
   const excludedUrls = [AUTH_ENDPOINTS.LOGIN, AUTH_ENDPOINTS.REFRESH_TOKEN];
   const isExcluded = excludedUrls.some((url) => req.url.endsWith(url));
 
@@ -34,7 +40,12 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(authReq).pipe(
     catchError((error: unknown) => {
-      if (error instanceof HttpErrorResponse && error.status === 401 && !isExcluded) {
+      if (
+        error instanceof HttpErrorResponse &&
+        error.status === 401 &&
+        !isExcluded &&
+        !isBypassActive
+      ) {
         return handle401Error(authReq, next, authStore, router);
       }
       return throwError(() => error);

@@ -34,6 +34,12 @@ UserState = {
 - `hasPrivilege(privilege: AdminDtoPrivilegesItem)` - Checks if user has a specific privilege
 - `hasAppropriatePrivileges(neededPrivileges: Set<AdminDtoPrivilegesItem>)` - Checks if user has all required privileges
 
+### Guards
+
+| **Guard**         | **Purpose**                                                                   |
+| :---------------- | :---------------------------------------------------------------------------- |
+| `privilegesGuard` | Checks if user has required privileges (from `route.data.privilegesRequired`) |
+
 ## Dependencies
 
 - `@ngrx/signals` - SignalStore
@@ -64,6 +70,24 @@ export class UsersComponent {
 }
 ```
 
+2. **Using guards in routing**
+
+```ts
+import { privilegesGuard } from '@ombro/admin-auth';
+import { AdminDtoPrivilegesItem } from '@ombro/shared/data-access/api-client';
+
+const routes: Routes = [
+  {
+    path: 'admin/users',
+    canActivate: [privilegesGuard],
+    data: {
+      privilegesRequired: new Set([AdminDtoPrivilegesItem.USERS_READ]),
+    },
+    component: UsersComponent,
+  },
+];
+```
+
 ## Integration with admin-auth
 
 The `admin-auth` library uses `admin-user`:
@@ -76,11 +100,10 @@ The `admin-auth` library uses `admin-user`:
 
 ```text
 @ombro/admin-auth
-    │
     ├── Uses AdminUserStore from @ombro/admin-user
-    ├── privilegesGuard uses AdminUserStore methods
     └── Both libraries are UI-agnostic (business logic only)
 
 @ombro/admin-user
+    ├── Uses AUTH_TOKEN from @ombro/admin-auth
     └── Standalone user data management
 ```

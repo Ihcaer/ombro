@@ -70,10 +70,9 @@ AuthState = {
 
 ### Guards
 
-| **Guard**         | **Purpose**                                                                       |
-| :---------------- | :-------------------------------------------------------------------------------- |
-| `authGuard`       | Checks if user is logged in and token is valid. Redirects to `/auth/login` if not |
-| `privilegesGuard` | Checks if user has required privileges (from `route.data.privilegesRequired`)     |
+| **Guard**   | **Purpose**                                                                       |
+| :---------- | :-------------------------------------------------------------------------------- |
+| `authGuard` | Checks if user is logged in and token is valid. Redirects to `/auth/login` if not |
 
 ## Dependencies
 
@@ -143,14 +142,6 @@ const routes: Routes = [
     path: 'dashboard',
     canActivate: [authGuard],
     component: DashboardComponent,
-  },
-  {
-    path: 'admin/users',
-    canActivate: [authGuard, privilegesGuard],
-    data: {
-      privilegesRequired: new Set<AdminDtoPrivilegesItem>([AdminDtoPrivilegesItem.USERS_READ]),
-    },
-    component: UsersComponent,
   },
 ];
 ```

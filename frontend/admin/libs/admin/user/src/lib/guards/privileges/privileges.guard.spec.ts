@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, CanActivateFn, RouterStateSnapshot } from '@angular/router';
 import { privilegesGuard } from './privileges.guard';
-import { AuthStore, AuthStoreInstance } from '../../store';
+import { AuthStore, AuthStoreInstance } from '../../../../../auth/src/lib/store';
 import { AdminUserStore, AdminUserStoreInstance } from '@ombro/admin-user';
 import { Mocked } from 'vitest';
-import { AppRouteData } from '@ombro/admin-panel/app/core/config/types/routing.types';
+import { AppRouteData } from '@ombro/admin/utils/routing-config';
 
 describe('privilegesGuard', () => {
   let authStore: Mocked<AuthStoreInstance>;

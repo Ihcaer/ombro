@@ -1,6 +1,8 @@
-import { patchState, signalStore, withMethods, withState } from '@ngrx/signals';
+import { patchState, signalStore, withMethods, withProps, withState } from '@ngrx/signals';
 import { AdminUser, AdminPrivileges } from '../models/admin-user.model';
 import { AdminDtoPrivilegesItem } from '@ombro/shared/data-access/api-client';
+import { inject } from '@angular/core';
+import { AUTH_CONFIG } from '@ombro/admin-auth';
 
 type UserState = {
   user: AdminUser | null;
@@ -15,6 +17,12 @@ const getInitialState = () => structuredClone(initialState);
 export const AdminUserStore = signalStore(
   { providedIn: 'root' },
   withState(getInitialState),
+  withProps(() => {
+    const authConfig = inject(AUTH_CONFIG, { optional: true });
+    const byPassAuth = authConfig?.bypassAuth ?? false;
+
+    return { byPassAuth };
+  }),
   withMethods((store) => ({
     setUser(user: AdminUser): void {
       patchState(store, { user });
@@ -23,7 +31,7 @@ export const AdminUserStore = signalStore(
       patchState(store, getInitialState);
     },
   })),
-  withMethods(({ user }) => ({
+  withMethods(({ user, byPassAuth }) => ({
     hasUser(): boolean {
       return !!user();
     },
@@ -33,6 +41,8 @@ export const AdminUserStore = signalStore(
       return userPrivileges.has(privilege);
     },
     hasAppropriatePrivileges(neededPrivileges: Set<AdminDtoPrivilegesItem>): boolean {
+      if (byPassAuth) return true;
+
       const userData = user();
       if (!userData || !userData.privileges || neededPrivileges.size === undefined) return false;
       if (neededPrivileges.size === 0) return true;

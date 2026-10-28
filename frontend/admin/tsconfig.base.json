@@ -30,7 +30,9 @@
         "./libs/shared/utils/translation-utils/src/index.ts"
       ],
       "@ombro/admin-auth": ["./libs/admin/auth/src/index.ts"],
-      "@ombro/admin-user": ["./libs/admin/user/src/index.ts"]
+      "@ombro/admin-user": ["./libs/admin/user/src/index.ts"],
+      "@ombro/admin-profile": ["./libs/admin/profile/src/index.ts"],
+      "@ombro/admin/utils/routing-config": ["./libs/admin/utils/routing-config/src/index.ts"]
     },
     "strict": false,
     "noUncheckedSideEffectImports": false,

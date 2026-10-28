@@ -9,6 +9,16 @@
     <app-panel-layout-topbar />
     <ombro-breadcrumb />
   </div>
-  <main><router-outlet /></main>
+  <main>
+    <header>
+      @if (headingData(); as header) {
+        <h1>{{ header.heading }}</h1>
+        @if (header.lead; as lead) {
+          <p>{{ lead }}</p>
+        }
+      }
+    </header>
+    <router-outlet />
+  </main>
 </div>
 <app-panel-session-expired-modal [(isVisible)]="isDialogOpen" (onClose)="onDialogClose()" />

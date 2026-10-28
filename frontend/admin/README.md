@@ -81,7 +81,7 @@ The application uses **Transloco** to support multilingualism. The default and f
 
 ### 3.2 File structure
 
-All translation files are located in the `src/assets/i18n/` directory:
+Main translation files are located in the `src/assets/i18n/` directory:
 
 ```text
 src/assets/i18n/
@@ -98,6 +98,16 @@ src/assets/i18n/
 ├── en.json
 └── pl.json
 ```
+
+Translation files from libs are located in the `libs/**/src/i18n/` directory:
+
+```text
+libs/**/src/i18n/
+├── en.json
+└── pl.json
+```
+
+> Libs translation files are defined in `project.json` file in assets.
 
 ### 3.3 How do I add a new language?
 

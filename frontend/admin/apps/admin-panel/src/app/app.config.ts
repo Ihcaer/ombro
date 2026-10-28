@@ -4,7 +4,7 @@ import {
   provideZoneChangeDetection,
   isDevMode,
 } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { appRoutes } from './app.routes';
 import { providePrimeNG } from 'primeng/config';
 import { DefaultPreset } from '@ombro/themes';
@@ -22,12 +22,17 @@ import {
 import { environment } from '../environments/environment.example';
 import { NoEvalTranslocoTranspiler } from '@ombro/shared/utils/translation-utils';
 import { apiPrefixInterceptor } from './core/interceptors/api-prefix/api-prefix.interceptor';
+import { AUTH_CONFIG } from '../../../../libs/admin/auth/src/lib/auth.token';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    {
+      provide: AUTH_CONFIG,
+      useValue: { bypassAuth: !environment.production && environment.bypassAuth },
+    },
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(appRoutes),
+    provideRouter(appRoutes, withComponentInputBinding()),
     provideHttpClient(withInterceptors([...authInterceptors(), apiPrefixInterceptor])),
     providePrimeNG({
       theme: {
