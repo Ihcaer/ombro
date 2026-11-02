@@ -27,7 +27,6 @@ const panelRoutes: AppRoutes = [
       privilegesRequired: new Set([]),
       heading: {
         heading: 'header.heading',
-        lead: 'header.lead',
         translationScope: 'panel/profile',
       },
     },

@@ -3,17 +3,7 @@ import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/ro
 import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
-import {
-  distinctUntilChanged,
-  filter,
-  forkJoin,
-  map,
-  Observable,
-  of,
-  startWith,
-  switchMap,
-  take,
-} from 'rxjs';
+import { combineLatest, filter, map, Observable, of, startWith, switchMap } from 'rxjs';
 import { TopbarComponent } from './components/topbar/topbar.component';
 import { BreadcrumbComponent } from '@ombro/shared/breadcrumb';
 import { AuthStore } from '@ombro/admin-auth';
@@ -22,6 +12,8 @@ import { AUTH_PATH_SLUG, AUTH_PAGE_PATHS } from '@ombro/admin-panel/app/features
 import { SessionExpiredModalComponent } from './components/dialogs/session-expired-modal/session-expired-modal.component';
 import { provideTranslocoScope, TranslocoService } from '@jsverse/transloco';
 import { RouteDataHeader } from '@ombro/admin/utils/routing-config';
+import { CdkPortalOutlet } from '@angular/cdk/portal';
+import { PanelHeaderPortalService } from '@ombro/admin/utils/dom';
 
 const loginPagePath = `/${AUTH_PATH_SLUG}/${AUTH_PAGE_PATHS.LOGIN}` as const;
 
@@ -33,8 +25,9 @@ const loginPagePath = `/${AUTH_PATH_SLUG}/${AUTH_PAGE_PATHS.LOGIN}` as const;
     TopbarComponent,
     BreadcrumbComponent,
     SessionExpiredModalComponent,
+    CdkPortalOutlet,
   ],
-  providers: [provideTranslocoScope('panel')],
+  providers: [provideTranslocoScope('panel'), PanelHeaderPortalService],
   templateUrl: './panel-layout.component.html',
   styleUrl: './panel-layout.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -46,6 +39,7 @@ export class PanelLayoutComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly transloco = inject(TranslocoService);
+  protected readonly headerPortal = inject(PanelHeaderPortalService);
 
   protected isSideMenuCollapsed = signal<boolean>(true);
   protected isDialogOpen = signal<boolean>(false);
@@ -67,16 +61,15 @@ export class PanelLayoutComponent {
 
         return header;
       }),
-      distinctUntilChanged(),
       switchMap((header): Observable<{ heading: string; lead?: string } | undefined> => {
         if (!header) return of(undefined);
 
         const scope = header.translationScope ?? '';
 
-        return forkJoin<{ heading: Observable<string>; lead?: Observable<string> }>({
-          heading: this.transloco.selectTranslate(header.heading, {}, { scope }).pipe(take(1)),
+        return combineLatest<{ heading: Observable<string>; lead?: Observable<string> }>({
+          heading: this.transloco.selectTranslate(header.heading, {}, { scope }),
           ...(header.lead
-            ? { lead: this.transloco.selectTranslate(header.lead, {}, { scope }).pipe(take(1)) }
+            ? { lead: this.transloco.selectTranslate(header.lead, {}, { scope }) }
             : {}),
         });
       }),

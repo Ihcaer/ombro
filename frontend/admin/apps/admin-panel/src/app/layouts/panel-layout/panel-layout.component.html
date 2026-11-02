@@ -10,14 +10,25 @@
     <ombro-breadcrumb />
   </div>
   <main>
-    <header>
-      @if (headingData(); as header) {
-        <h1>{{ header.heading }}</h1>
-        @if (header.lead; as lead) {
-          <p>{{ lead }}</p>
+    @let header = headingData();
+    @let portal = headerPortal.portal();
+    @if (header || portal) {
+      <header
+        class="mt-(--p-custom-primitive-spacing-8) mb-(--p-custom-primitive-spacing-6) flex items-end justify-between"
+      >
+        @if (header) {
+          <div class="flex flex-col gap-(--p-custom-primitive-spacing-2)">
+            <h1 class="text-(--p-text-color-emphasis)">{{ header!.heading }}</h1>
+            @if (header!.lead; as lead) {
+              <p class="text-(--p-text-color)">{{ lead }}</p>
+            }
+          </div>
         }
-      }
-    </header>
+        @if (portal) {
+          <div><ng-template [cdkPortalOutlet]="portal" /></div>
+        }
+      </header>
+    }
     <router-outlet />
   </main>
 </div>
