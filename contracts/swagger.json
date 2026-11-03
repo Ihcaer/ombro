@@ -272,7 +272,7 @@
       }
     },
     "/public/auth/recovery/reset": {
-      "post": {
+      "patch": {
         "operationId": "PasswordResetController_passwordReset",
         "parameters": [],
         "requestBody": {
@@ -613,7 +613,16 @@
     "/admin/team/profile/{id}": {
       "get": {
         "operationId": "AdminProfileController_getAdminProfileData",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "",

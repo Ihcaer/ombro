@@ -8,7 +8,6 @@ import { getAdminFromRequest } from '@core/auth/utils/get-admin-from-request.uti
 import { AdminProfileService } from './admin-profile.service.js';
 import { Admin } from '@core/auth/decorators/auth.decorators.js';
 import { AdminProfileDataResponseDto } from './dto/admin-profile-data-response.dto.js';
-import type { AdminId } from '../team.types.js';
 import { AuditLogService } from '@modules/audit/services/audit-log/audit-log.service.js';
 
 @ApiTags('TeamAdminProfile')
@@ -42,7 +41,7 @@ export class AdminProfileController {
   @Admin()
   async getAdminProfileData(
     @Req() req: Request,
-    @Param('id', ParseIntPipe) id: AdminId,
+    @Param('id', ParseIntPipe) id: number,
   ): Promise<AdminProfileDataResponseDto> {
     const requester = getAdminFromRequest(req);
 
