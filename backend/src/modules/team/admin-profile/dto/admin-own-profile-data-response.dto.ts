@@ -1,9 +1,7 @@
-import { AdminProfileData } from '@core/auth/types/admin.types.js';
-import { AuditLogRecord } from '@modules/audit/types/audit-log.types.js';
-
-type AdminOwnProfile = Pick<AdminProfileData, 'email' | 'lastLogged'>;
+import { AdminOwnProfileDto } from './models/admin-own-profile.dto.js';
+import { AuditLogRecordDto } from '@modules/audit/dto/models/audit-log-record.dto.js';
 
 export class AdminOwnProfileDataResponseDto {
-  adminProfile!: AdminOwnProfile;
-  auditLog!: AuditLogRecord[];
+  adminProfile!: AdminOwnProfileDto;
+  auditLog!: AuditLogRecordDto[];
 }

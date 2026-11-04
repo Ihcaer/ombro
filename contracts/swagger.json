@@ -933,16 +933,109 @@
           "newPassword"
         ]
       },
+      "AdminOwnProfileDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "lastLogged": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "email",
+          "lastLogged"
+        ]
+      },
+      "AuditLogRecordDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "actorId": {
+            "type": "string",
+            "nullable": true
+          },
+          "actorType": {
+            "type": "string",
+            "enum": [
+              "ADMIN",
+              "SYSTEM",
+              "CRON"
+            ]
+          },
+          "module": {
+            "type": "string",
+            "enum": [
+              "AUTH",
+              "TEAM"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "CREATE",
+              "UPDATE",
+              "DELETE",
+              "OTHER"
+            ]
+          },
+          "entityType": {
+            "type": "string",
+            "enum": [
+              "ADMIN"
+            ]
+          },
+          "entityId": {
+            "type": "string"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "SUPER_ADMIN",
+              "PRIVATE",
+              "ACTOR_AND_TARGET",
+              "MANAGER",
+              "PUBLIC"
+            ]
+          },
+          "changes": {
+            "type": "object"
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "actorId",
+          "actorType",
+          "module",
+          "action",
+          "entityType",
+          "entityId",
+          "visibility",
+          "createdAt"
+        ]
+      },
       "AdminOwnProfileDataResponseDto": {
         "type": "object",
         "properties": {
           "adminProfile": {
-            "type": "object"
+            "$ref": "#/components/schemas/AdminOwnProfileDto"
           },
           "auditLog": {
             "type": "array",
             "items": {
-              "type": "object"
+              "$ref": "#/components/schemas/AuditLogRecordDto"
             }
           }
         },
@@ -951,16 +1044,74 @@
           "auditLog"
         ]
       },
+      "AdminProfileDto": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "handleName": {
+            "type": "string",
+            "nullable": true
+          },
+          "avatarUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string"
+          },
+          "privileges": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ADMINS_MANAGE",
+                "FILE_MANAGE",
+                "BLOG_MANAGE",
+                "SUPER_ADMIN",
+                "OWNER"
+              ]
+            }
+          },
+          "lastLogged": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "verification": {
+            "type": "string",
+            "enum": [
+              "VERIFIED",
+              "WAITING",
+              "NON_VERIFIED"
+            ]
+          },
+          "isActivated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "displayName",
+          "handleName",
+          "avatarUrl",
+          "email",
+          "privileges",
+          "lastLogged",
+          "verification",
+          "isActivated"
+        ]
+      },
       "AdminProfileDataResponseDto": {
         "type": "object",
         "properties": {
           "adminProfile": {
-            "type": "object"
+            "$ref": "#/components/schemas/AdminProfileDto"
           },
           "auditLog": {
             "type": "array",
             "items": {
-              "type": "object"
+              "$ref": "#/components/schemas/AuditLogRecordDto"
             }
           }
         },
