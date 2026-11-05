@@ -25,6 +25,8 @@ import { AvatarComponent } from '@ombro/shared/ui-primitives';
 
 - `size` can take value with and without unit. When value doesn't have unit, component will use _px_. It should be **string** always.
 
+---
+
 ### Dialog
 
 Component used to display critical information, overlays or user actions without leaving the current context.
@@ -59,6 +61,49 @@ Component own inputs:
 | `headerIcon` | `IconName \| null` (see [Icon names](../ui-icons/ICONS.md)) | `null`  | Sets icon in the header.                                   |
 | `severity`   | `ButtonSeverity \| null`                                    | `null`  | Sets color of the icon to match with the possible buttons. |
 
+---
+
+### Card
+
+A versatile layout component designed to display concise content and visual information within structured grid systems.
+
+#### Usage
+
+Import card to component:
+
+```ts
+import { CardComponent } from '@ombro/shared/ui-primitives';
+
+@Component({
+  imports: [CardComponent],
+  // other component properties
+})
+```
+
+##### Basic
+
+```html
+<ombro-primitive-card><span>Example text</span></ombro-primitive-card>
+```
+
+##### Extended
+
+To display header and/or footer, use `<ng-template>` with appropriate reference (`#header` | `#footer`).
+
+```html
+<ombro-primitive-card>
+  <ng-template #header><span>Example header</span></ng-template>
+  <span>Example text</span>
+  <ng-template #footer><span>Example footer</span></ng-template>
+</ombro-primitive-card>
+```
+
+**Possible inputs:**
+
+| Input       | Type      | Default | Description                                                          |
+| :---------- | :-------- | :------ | :------------------------------------------------------------------- |
+| `highlight` | `boolean` | `false` | Toggles the visibility of the card's highlight bar on the left side. |
+
 ## Adding new components
 
 To add new component follow the steps bellow:
@@ -66,7 +111,7 @@ To add new component follow the steps bellow:
 1. Run component generator command
 
 ```shell
-npx nx g @nx/angular:component libs/shared/ui-primitives/src/lib/[component_name]/[component_name] --type=component --changeDetection=OnPush --style=scss
+npx nx g @nx/angular:component libs/shared/ui-primitives/src/lib/[component_name]/[component_name] --type=component --style=scss
 ```
 
 - `[component_name]` value should be changed to new component name.

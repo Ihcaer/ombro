@@ -1,0 +1,36 @@
+$backgroundColor: var(--p-custom-semantic-surface-panel-bg-color);
+$blur: var(--p-custom-semantic-surface-panel-bg-blur);
+$border: var(--p-custom-semantic-surface-panel-border-width)
+  var(--p-custom-semantic-surface-panel-border-style)
+  var(--p-custom-semantic-surface-panel-border-color);
+$borderRadius: var(--p-custom-semantic-surface-panel-border-radius);
+$padding: var(--p-custom-primitive-spacing-6);
+$highlightColor: var(--p-primary-400);
+$highlightBlurColor: color-mix(in oklch, var(--p-primary-400) 30%, transparent);
+
+:host {
+  position: relative;
+  display: block;
+  background-color: $backgroundColor;
+  backdrop-filter: blur($blur);
+  border: $border;
+  border-radius: $borderRadius;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 100%;
+    background-color: $highlightColor;
+    box-shadow: 4px 0 15px $highlightBlurColor;
+    display: none;
+  }
+  &.show-before::before {
+    display: block;
+  }
+
+  .card {
+    padding: $padding;
+  }
+}
