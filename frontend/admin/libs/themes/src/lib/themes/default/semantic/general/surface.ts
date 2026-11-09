@@ -1,11 +1,14 @@
 export const surface = {
-  primary: {
+  base: {
     'bg-color': '{customPrimitive.color.brandBlue.700}',
     padding: '{customPrimitive.spacing.2}',
     gap: { vertical: '{customPrimitive.spacing.0}', horizontal: '{customPrimitive.spacing.5}' },
   },
-  secondary: {
-    'bg-color': '{customPrimitive.color.brandBlue.600}',
+  subtle: {
+    bg: {
+      color: '#ffffff0a',
+      blur: '{customPrimitive.blur.sm}',
+    },
     border: {
       width: '{customPrimitive.borderWidth.sm}',
       style: '{customPrimitive.borderStyle.solid}',
@@ -13,11 +16,8 @@ export const surface = {
       radius: '{borderRadius.2xl}',
     },
   },
-  panel: {
-    bg: {
-      color: '#ffffff0a',
-      blur: '{customPrimitive.blur.sm}',
-    },
+  raised: {
+    'bg-color': '{customPrimitive.color.brandBlue.600}',
     border: {
       width: '{customPrimitive.borderWidth.sm}',
       style: '{customPrimitive.borderStyle.solid}',
