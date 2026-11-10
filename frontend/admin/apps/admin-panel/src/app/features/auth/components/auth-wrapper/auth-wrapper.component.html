@@ -4,7 +4,7 @@
     <div class="flex items-start gap-(--p-custom-primitive-spacing-2) justify-self-end sm:col-3">
       <!-- Mobile button -->
       <button
-        class="flex cursor-pointer rounded-(--p-border-radius-lg) border border-(--p-custom-semantic-surface-secondary-border-color) bg-[rgb(255_255_255_/_5%)] p-(--p-custom-primitive-spacing-1) sm:hidden"
+        class="flex cursor-pointer rounded-(--p-border-radius-lg) border border-(--p-custom-semantic-surface-raised-border-color) bg-[rgb(255_255_255_/_5%)] p-(--p-custom-primitive-spacing-1) sm:hidden"
         (click)="isLanguageDialogOpen.set(true)"
       >
         <ng-container [ngTemplateOutlet]="languageIcon"></ng-container>
@@ -28,7 +28,7 @@
   </header>
   <main class="mb-auto flex w-full items-center justify-center">
     <section
-      class="w-full max-w-[25rem] rounded-(--p-border-radius-lg) border-(length:--p-custom-primitive-border-width-md) border-(--p-custom-primitive-color-grey-400) bg-(--p-custom-semantic-surface-secondary-bg-color) p-[32px] shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
+      class="w-full max-w-[25rem] rounded-(--p-border-radius-lg) border-(length:--p-custom-primitive-border-width-md) border-(--p-custom-primitive-color-grey-400) bg-(--p-custom-semantic-surface-raised-bg-color) p-[32px] shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
     >
       <div class="heading flex flex-col justify-center gap-[6px] text-center">
         @if (icon()) {

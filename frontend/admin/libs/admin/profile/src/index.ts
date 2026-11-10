@@ -1,1 +1,1 @@
-export * from './lib/admin-profile/admin-profile.component';
+export * from './lib/views/admin-profile-page/admin-profile-page.component';

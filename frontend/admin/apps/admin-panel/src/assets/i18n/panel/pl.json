@@ -1,4 +1,27 @@
 {
+  "entities": {
+    "admin": {
+      "privileges": {
+        "heading": "Uprawnienia",
+        "keys": {
+          "ADMINS_MANAGE": "Zespół",
+          "FILE_MANAGE": "Pliki",
+          "BLOG_MANAGE": "Blog",
+          "SUPER_ADMIN": "Super Admin",
+          "OWNER": "Właściciel"
+        }
+      },
+      "verification": {
+        "heading": "Status weryfikacji",
+        "keys": {
+          "VERIFIED": "Zweryfikowany",
+          "WAITING": "Oczekuje na weryfikację",
+          "NON_VERIFIED": "Niezweryfikowany"
+        }
+      },
+      "lastLogin": "Ostatnie logowanie"
+    }
+  },
   "actions": { "signOut": "Wyloguj" },
   "pages": {
     "dashboard": "Pulpit",

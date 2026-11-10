@@ -21,7 +21,7 @@ const panelRoutes: AppRoutes = [
   {
     path: 'profile/:id',
     providers: [provideTranslocoScope('panelProfile')],
-    loadComponent: () => import('@ombro/admin-profile').then((m) => m.AdminProfileComponent),
+    loadComponent: () => import('@ombro/admin-profile').then((m) => m.AdminProfilePageComponent),
     data: {
       breadcrumbLabel: 'panel.pages.profile',
       privilegesRequired: new Set([]),

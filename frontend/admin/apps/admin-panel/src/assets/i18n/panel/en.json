@@ -1,4 +1,27 @@
 {
+  "entities": {
+    "admin": {
+      "privileges": {
+        "heading": "Privileges",
+        "keys": {
+          "ADMINS_MANAGE": "Team",
+          "FILE_MANAGE": "Files",
+          "BLOG_MANAGE": "Blog",
+          "SUPER_ADMIN": "Super Admin",
+          "OWNER": "Owner"
+        }
+      },
+      "verification": {
+        "heading": "Verification status",
+        "keys": {
+          "VERIFIED": "Verified",
+          "WAITING": "Awaiting verification",
+          "NON_VERIFIED": "Unverified"
+        }
+      },
+      "lastLogin": "Last sign-in"
+    }
+  },
   "actions": { "signOut": "Sign out" },
   "pages": {
     "dashboard": "Dashboard",

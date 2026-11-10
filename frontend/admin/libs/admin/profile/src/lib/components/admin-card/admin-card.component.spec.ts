@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AdminProfileComponent } from './admin-profile.component';
+import { AdminCardComponent } from './admin-card.component';
 
-describe('AdminProfileComponent', () => {
-  let component: AdminProfileComponent;
-  let fixture: ComponentFixture<AdminProfileComponent>;
+describe('AdminCardComponent', () => {
+  let component: AdminCardComponent;
+  let fixture: ComponentFixture<AdminCardComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AdminProfileComponent],
+      imports: [AdminCardComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AdminProfileComponent);
+    fixture = TestBed.createComponent(AdminCardComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

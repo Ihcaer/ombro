@@ -1,9 +1,9 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { CommonModule, NgTemplateOutlet } from '@angular/common';
 import { Component, contentChild, input, TemplateRef } from '@angular/core';
 
 @Component({
   selector: 'ombro-primitive-card',
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, CommonModule],
   templateUrl: './card.component.html',
   styleUrl: './card.component.scss',
   host: { '[class.show-before]': 'highlight()' },

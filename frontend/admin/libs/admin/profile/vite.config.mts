@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import angular from '@analogjs/vite-plugin-angular';
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
 import { nxCopyAssetsPlugin } from '@nx/vite/plugins/nx-copy-assets.plugin';
+import { resolve } from 'node:path';
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
@@ -12,6 +13,13 @@ export default defineConfig(() => ({
   // worker: {
   //   plugins: () => [ nxViteTsPaths() ],
   // },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        loadPaths: [resolve(process.cwd(), 'libs/themes/src/lib/utils/scss')],
+      },
+    },
+  },
   test: {
     name: 'admin-profile',
     watch: false,

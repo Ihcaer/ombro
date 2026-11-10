@@ -33,7 +33,8 @@
       "@ombro/admin-user": ["./libs/admin/user/src/index.ts"],
       "@ombro/admin-profile": ["./libs/admin/profile/src/index.ts"],
       "@ombro/admin/utils/routing-config": ["./libs/admin/utils/routing-config/src/index.ts"],
-      "@ombro/admin/utils/dom": ["./libs/admin/utils/dom/src/index.ts"]
+      "@ombro/admin/utils/dom": ["./libs/admin/utils/dom/src/index.ts"],
+      "@ombro/admin/widgets/common": ["./libs/admin/widgets/common/src/index.ts"]
     },
     "strict": false,
     "noUncheckedSideEffectImports": false,

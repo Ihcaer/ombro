@@ -27,7 +27,8 @@
             "output": "assets/i18n/panel/profile"
           }
         ],
-        "styles": ["apps/admin-panel/src/styles.scss"]
+        "styles": ["apps/admin-panel/src/styles.scss"],
+        "stylePreprocessorOptions": { "includePaths": ["libs/themes/src/lib/utils/scss"] }
       },
       "configurations": {
         "production": {
