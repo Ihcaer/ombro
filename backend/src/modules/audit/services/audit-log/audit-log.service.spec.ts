@@ -55,7 +55,7 @@ describe('AuditLogService', () => {
   });
 
   describe('where filtering', () => {
-    it('does not add visibility conditions for own logs (isSelf)', async () => {
+    it('for own logs (isSelf), it filters by actor OR entity with allowed visibilities', async () => {
       prismaMock.auditLog.findMany.mockResolvedValue([]);
 
       await callGetLogs(actorId, requester.make(actorId, AdminPrivileges.ADMINS_MANAGE));
@@ -63,21 +63,63 @@ describe('AuditLogService', () => {
       expect(prismaMock.auditLog.findMany).toHaveBeenCalledWith(
         expect.objectContaining({
           where: {
-            entityType: EntityType.ADMIN,
-            entityId: String(actorId),
+            OR: [
+              { actorType: 'ADMIN', actorId: String(actorId) },
+              {
+                entityType: EntityType.ADMIN,
+                entityId: String(actorId),
+                visibility: {
+                  in: [
+                    AuditVisibility.PUBLIC,
+                    AuditVisibility.ACTOR_AND_TARGET,
+                    AuditVisibility.MANAGER,
+                  ],
+                },
+              },
+            ],
           },
         }),
       );
     });
 
-    it('for others logs, it requires actorId = requester OR permitted visibility', async () => {
+    it('for others logs, it requires visibility in allowed list AND (entity OR actor matches target)', async () => {
       prismaMock.auditLog.findMany.mockResolvedValue([]);
 
       await callGetLogs(otherTargetId, requester.make(actorId));
 
-      expect(lastCallWhere().OR).toEqual([
-        { actorType: 'ADMIN', actorId: String(actorId) },
-        { visibility: { in: [AuditVisibility.PUBLIC, AuditVisibility.ACTOR_AND_TARGET] } },
+      const where = lastCallWhere();
+      expect(where.visibility).toEqual({ in: [AuditVisibility.PUBLIC] });
+      expect(where.OR).toEqual([
+        { entityType: EntityType.ADMIN, entityId: String(otherTargetId) },
+        { actorType: 'ADMIN', actorId: String(otherTargetId) },
+      ]);
+    });
+
+    it('for others logs with ADMINS_MANAGE privilege, includes MANAGER visibility', async () => {
+      prismaMock.auditLog.findMany.mockResolvedValue([]);
+
+      await callGetLogs(otherTargetId, requester.make(actorId, AdminPrivileges.ADMINS_MANAGE));
+
+      const where = lastCallWhere();
+      expect(where.visibility).toEqual({ in: [AuditVisibility.PUBLIC, AuditVisibility.MANAGER] });
+      expect(where.OR).toEqual([
+        { entityType: EntityType.ADMIN, entityId: String(otherTargetId) },
+        { actorType: 'ADMIN', actorId: String(otherTargetId) },
+      ]);
+    });
+
+    it('for others logs with SUPER_ADMIN privilege, includes all visibilities', async () => {
+      prismaMock.auditLog.findMany.mockResolvedValue([]);
+
+      await callGetLogs(otherTargetId, requester.make(actorId, AdminPrivileges.SUPER_ADMIN));
+
+      const where = lastCallWhere();
+      expect(where.visibility).toEqual({
+        in: [AuditVisibility.PUBLIC, AuditVisibility.SUPER_ADMIN, AuditVisibility.MANAGER],
+      });
+      expect(where.OR).toEqual([
+        { entityType: EntityType.ADMIN, entityId: String(otherTargetId) },
+        { actorType: 'ADMIN', actorId: String(otherTargetId) },
       ]);
     });
   });

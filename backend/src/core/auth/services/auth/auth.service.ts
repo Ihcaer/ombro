@@ -77,11 +77,14 @@ export class AuthService implements OnModuleInit {
     const { password: _password, avatarFileId, ...adminWithoutPassword } = admin!;
     const avatarUrl: AdminAvatarUrlField['avatarUrl'] = avatarFileId === null ? avatarFileId : null;
 
-    return this.issueTokens({
-      ...adminWithoutPassword,
-      handleName: adminWithoutPassword.handleName!,
-      avatarUrl,
-    });
+    return this.issueTokens(
+      {
+        ...adminWithoutPassword,
+        handleName: adminWithoutPassword.handleName!,
+        avatarUrl,
+      },
+      true,
+    );
   }
 
   async loginWithRefreshToken(
@@ -102,7 +105,7 @@ export class AuthService implements OnModuleInit {
     );
     if (!isTokenValid) throwLoginError();
 
-    return this.issueTokens({ ...admin, handleName: admin.handleName!, avatarUrl });
+    return this.issueTokens({ ...admin, handleName: admin.handleName!, avatarUrl }, false);
   }
 
   async logout(adminId: AdminData['id'], refreshToken: string): Promise<void> {
@@ -123,6 +126,7 @@ export class AuthService implements OnModuleInit {
 
   private async issueTokens(
     admin: Omit<AdminDto, 'privileges'> & { privileges: AdminData['privileges'] },
+    updateLastLogged: boolean,
     maxRetries: number = 3,
   ): Promise<SignInResponse> {
     let accessPayload: AccessJwtPayload, refreshPayload: RefreshJwtPayload;
@@ -152,6 +156,7 @@ export class AuthService implements OnModuleInit {
           sessionId,
           this.tokenService.hashRefreshToken(tokens.refreshToken),
           tokenExpirationTimes.refreshExpiresAt,
+          updateLastLogged,
         );
       } catch (error) {
         if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
