@@ -4,10 +4,11 @@ import { AdminPasswordChangedEvent } from '@core/auth/events/admin-password-chan
 import { OnEvent } from '@nestjs/event-emitter';
 import { CreateLogDto } from '@modules/audit/dto/create-log.dto.js';
 import { Action, EntityType, Module } from '@modules/audit/audit-log-fields.enums.js';
-import { buildChanges } from '../helpers/build-diff.js';
+import { buildChanges } from '../../helpers/build-diff.js';
 import { AuthAdmin } from '@generated/prisma-client/client.js';
 import { Changes } from '@modules/audit/types/audit-log-fields.types.js';
 import { LogJobsAuthModule } from '@modules/audit/audit-queue.constants.js';
+import { AuthMetadataEvent } from '@modules/audit/dto/models/metadata-property/audit-log-metadata-field.enums.js';
 
 @Injectable()
 export class LogOnAdminPasswordChangeListener extends AuditBaseListener<AdminPasswordChangedEvent> {
@@ -30,6 +31,7 @@ export class LogOnAdminPasswordChangeListener extends AuditBaseListener<AdminPas
       module: Module.AUTH,
       action: Action.UPDATE,
       changes,
+      metadata: { eventType: AuthMetadataEvent.PASSWORD_CHANGED },
     };
     this.auditService.log({ name: LogJobsAuthModule.ADMIN_PASSWORD_CHANGED, log });
   }

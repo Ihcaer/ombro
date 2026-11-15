@@ -4,7 +4,7 @@ import { CreateLogDto } from '@modules/audit/dto/create-log.dto.js';
 import { Injectable } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { AuditActorType } from '@generated/prisma-client/enums.js';
-import { buildChanges } from '../helpers/build-diff.js';
+import { buildChanges } from '../../helpers/build-diff.js';
 import { AuditBaseListener } from '../base-listener.js';
 import { Action, EntityType, Module } from '@modules/audit/audit-log-fields.enums.js';
 

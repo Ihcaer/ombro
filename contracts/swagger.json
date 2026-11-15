@@ -950,9 +950,45 @@
           "lastLogged"
         ]
       },
+      "AuditLogAuthMetadataDto": {
+        "type": "object",
+        "properties": {
+          "eventType": {
+            "type": "string",
+            "enum": [
+              "ADMIN_ACCOUNT_CONFIRMED",
+              "PASSWORD_CHANGED",
+              "PASSWORD_RESET"
+            ]
+          }
+        }
+      },
       "AuditLogRecordDto": {
         "type": "object",
         "properties": {
+          "changes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "to": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "metadata": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AuditLogAuthMetadataDto"
+              }
+            ]
+          },
           "id": {
             "type": "number"
           },
@@ -1002,12 +1038,6 @@
               "MANAGER",
               "PUBLIC"
             ]
-          },
-          "changes": {
-            "type": "object"
-          },
-          "metadata": {
-            "type": "object"
           },
           "createdAt": {
             "format": "date-time",

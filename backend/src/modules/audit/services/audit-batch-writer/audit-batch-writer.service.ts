@@ -63,7 +63,10 @@ export class AuditBatchWriterService implements OnModuleInit, OnModuleDestroy {
     const batch = this.buffer.splice(0, AuditBatchWriterService.BATCH_SIZE);
     try {
       await this.prisma.auditLog.createMany({
-        data: batch.map(({ record }) => record),
+        data: batch.map(({ record }) => ({
+          ...record,
+          metadata: record.metadata ? { ...record.metadata } : undefined,
+        })),
       });
 
       for (const item of batch) {
