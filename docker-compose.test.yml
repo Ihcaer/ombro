@@ -41,7 +41,7 @@ services:
     command: >
       sh -c "
       npx prisma migrate deploy && 
-      (node dist/src/cli.js seed admin -e ${SEED_ADMIN_EMAIL} -p ${SEED_ADMIN_PASSWORD} || true) && 
+      (node dist/cli.js seed admin -e ${SEED_ADMIN_EMAIL} -p ${SEED_ADMIN_PASSWORD} || true) && 
       touch /tmp/init_done && 
       sleep infinity
       "
