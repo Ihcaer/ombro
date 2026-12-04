@@ -11,7 +11,7 @@ import { BehaviorSubject, catchError, filter, Observable, switchMap, take, throw
 import { LoginResponseDto } from '@ombro/shared/data-access/api-client';
 import { Router } from '@angular/router';
 import { AUTH_PAGE_PATHS } from '@ombro/admin-panel/app/features/auth/auth-paths';
-import { AUTH_CONFIG } from '../../auth.token';
+import { AUTH_CONFIG } from '../../tokens/auth.token';
 
 const AUTH_ENDPOINTS = {
   LOGIN: 'login',

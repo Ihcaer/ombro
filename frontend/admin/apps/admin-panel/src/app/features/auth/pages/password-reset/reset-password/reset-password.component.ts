@@ -18,7 +18,7 @@ import { AuthWrapperComponent } from '../../../components/auth-wrapper/auth-wrap
 import { MessageModule } from 'primeng/message';
 import { FormButtonsComponent } from '../../../components/form-buttons/form-buttons.component';
 import { PasswordStrengthScore } from '@ombro/shared/utils/password-strength';
-import { PASSWORD_STRENGTH_THRESHOLD } from '@ombro/admin-panel/app/core/tokens/security.tokens';
+import { PASSWORD_STRENGTH_THRESHOLD } from '@ombro/admin-auth';
 import { translateSignal, TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { FieldTree, form, required, FormRoot, FormField } from '@angular/forms/signals';
 
