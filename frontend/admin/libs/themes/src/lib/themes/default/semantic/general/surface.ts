@@ -12,7 +12,7 @@ export const surface = {
     border: {
       width: '{customPrimitive.borderWidth.sm}',
       style: '{customPrimitive.borderStyle.solid}',
-      color: 'rgba(255, 255, 255, 0.1)',
+      color: 'rgb(255 255 255 / 0.1)',
       radius: '{borderRadius.2xl}',
     },
   },
@@ -21,7 +21,7 @@ export const surface = {
     border: {
       width: '{customPrimitive.borderWidth.sm}',
       style: '{customPrimitive.borderStyle.solid}',
-      color: 'rgba(255, 255, 255, 0.1)',
+      color: 'rgb(255 255 255 / 0.1)',
       radius: '{borderRadius.2xl}',
     },
   },

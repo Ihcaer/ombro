@@ -4,10 +4,12 @@ import { button } from './button';
 import { dialog } from './dialog';
 import { divider } from './divider';
 import { message } from './message';
+import { timeline } from './timeline';
 
 export const components: ComponentsDesignTokens = {
   breadcrumb,
   button,
+  timeline,
   dialog,
   divider,
   message,
