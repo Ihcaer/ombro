@@ -66,4 +66,13 @@ export class AdminDataService {
 
     return { ...adminProfile, avatarUrl, privileges };
   }
+
+  async getAdminDisplayName(
+    ids: AuthAdmin['id'][],
+  ): Promise<{ id: AuthAdmin['id']; displayName: AuthAdmin['displayName'] }[]> {
+    return await this.prisma.authAdmin.findMany({
+      where: { id: { in: ids } },
+      select: { id: true, displayName: true },
+    });
+  }
 }

@@ -24,9 +24,8 @@
         }
       </div>
       <div class="flex flex-col gap-(--p-custom-primitive-spacing-1)">
-        <h2 class="text-(--p-text-color-emphasis)">{{ displayName }}</h2>
         @if (admin) {
-          <h2 class="text-(--p-text-color-emphasis)">{{ displayName }}</h2>
+          <h2 [id]="titleId()" class="text-(--p-text-color-emphasis)">{{ displayName }}</h2>
         } @else {
           <p-skeleton width="7rem" height="1.5rem" />
         }
@@ -76,7 +75,7 @@
         <div>
           <dt class="label details-label">{{ lastLoginLabel() }}</dt>
           @if (admin?.lastLogged; as lastLogin) {
-            <dd>{{ lastLogin }}</dd>
+            <dd>{{ dateFormatterService.formatRelativeDateTime(lastLogin)() }}</dd>
           } @else {
             <ng-container [ngTemplateOutlet]="detailsValueSkeleton" />
           }

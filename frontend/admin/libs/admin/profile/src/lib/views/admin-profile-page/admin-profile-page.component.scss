@@ -1,10 +1,14 @@
+$verticalGap: var(--p-custom-primitive-spacing-4);
+
 :host {
   display: grid;
   grid-template-columns: 1fr;
+  gap: $verticalGap;
 }
 
-@media (min-width: 75rem) {
+@media (min-width: 62rem) {
   :host {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr 2fr;
+    gap: var(--p-custom-primitive-spacing-2) $verticalGap;
   }
 }

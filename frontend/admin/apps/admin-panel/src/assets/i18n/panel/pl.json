@@ -40,6 +40,21 @@
       "buttons": { "primary": "Przejdź do logowania" }
     }
   },
+  "auditLog": {
+    "labels": { "you": "Ty", "profileOwner": "Właściciel profilu" },
+    "messages": {
+      "ADMIN": {
+        "actions": {
+          "CREATE": { "actor": "Dodano nowe konto w systemie:", "entity": "Konto utworzone" }
+        },
+        "events": {
+          "ADMIN_ACCOUNT_CONFIRMED": "Potwierdzono konto",
+          "PASSWORD_CHANGED": "Zmieniono hasło",
+          "PASSWORD_RESET": "Zresetowano hasło"
+        }
+      }
+    }
+  },
   "misc": {
     "mainNavigationLabel": "Główna nawigacja",
     "profile": { "label": "Profil: {{name}}", "menu": "Menu profilu" }

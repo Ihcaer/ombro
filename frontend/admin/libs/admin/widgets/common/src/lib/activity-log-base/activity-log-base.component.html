@@ -1,0 +1,68 @@
+<p-timeline [value]="logs()?.logs ?? [{}, {}, {}]">
+  <ng-template #marker let-log>
+    <span class="p-timeline-event-marker" [style.--marker-color]="getMarkerColor(log.action)">
+    </span>
+  </ng-template>
+  <ng-template #content let-log>
+    <div class="log-shell flex flex-col gap-(--p-custom-primitive-spacing-2)">
+      <div class="flex justify-between">
+        @let defaultTextHeight = pxToRem(21);
+        @if (log.actorId) {
+          @if (log.entityType === 'ADMIN' && log.actorId === adminsInfo()?.currentAdminId) {
+            <ng-container
+              *ngTemplateOutlet="eventAuthor; context: { $implicit: logTranslations().labels?.you }"
+            />
+          } @else if (isDisplayedAdminIsActor(log, adminsInfo()?.displayedAdminId)) {
+            <ng-container
+              *ngTemplateOutlet="
+                eventAuthor;
+                context: { $implicit: logTranslations().labels?.profileOwner }
+              "
+            />
+          } @else if (log.actorType === 'ADMIN') {
+            @let actorId = log.actorId;
+            <ombro-primitive-user-avatar-badge
+              [avatarUrl]="null"
+              [name]="getResourceName('ADMIN', actorId)"
+              [profileLink]="getResourceLink('ADMIN', actorId)"
+            />
+          } @else {
+            <ng-container *ngTemplateOutlet="eventAuthor; context: { $implicit: null }" />
+          }
+        } @else {
+          <p-skeleton [height]="defaultTextHeight" width="8rem" />
+        }
+        @if (log.createdAt; as createdAt) {
+          <time
+            [attr.datetime]="log.createdAt.toISOString()"
+            class="text-[13px] text-(--p-text-color-muted)"
+          >
+            {{ dateFormatterService.formatRelativeDateTime(log.createdAt)() }}
+          </time>
+        } @else {
+          <p-skeleton [height]="pxToRem(19.5)" width="5.5rem" />
+        }
+      </div>
+      @if (getLogMessage(log); as result) {
+        @let entityType = log.entityType;
+        @let entityId = log.entityId;
+        <!-- prettier-ignore -->
+        <p>
+          {{ result.message }}@if (result.showEntity) {
+            <a [routerLink]="getResourceLink(entityType,entityId)">{{ ' ' + getResourceName(entityType, entityId) }}</a>
+          }.
+        </p>
+      } @else {
+        <p-skeleton [height]="defaultTextHeight" width="15rem" />
+      }
+    </div>
+  </ng-template>
+</p-timeline>
+
+<ng-template #eventAuthor let-author
+  ><p
+    class="rounded-(--p-border-radius-sm) bg-[#000]/20 px-(--p-custom-primitive-spacing-2) text-(--p-text-color-muted)"
+  >
+    {{ author ?? '' }}
+  </p>
+</ng-template>

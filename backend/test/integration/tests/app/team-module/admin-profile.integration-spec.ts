@@ -98,7 +98,7 @@ describe('Team module - admin profile', () => {
                 privileges: PrivilegesUtils.bitmaskToArray(targetAdmin.privileges),
                 verification: targetAdmin.verification,
               },
-              auditLog: [],
+              auditLog: { logs: [], resourceRefs: undefined },
             };
             adminProfile = await requestOtherAdminProfile(actorAccessToken, targetAdmin.id);
             break;
@@ -114,7 +114,7 @@ describe('Team module - admin profile', () => {
             expectedProfileResBody = {
               // @ts-expect-error lastLogged property is 'Date | null' type but to check http response is changed to 'string | null'
               adminProfile: { email: actor.email, lastLogged: lastLoggedFormatted },
-              auditLog: [],
+              auditLog: { logs: [], resourceRefs: undefined },
             };
             adminProfile = await requestSelfAdminProfile(actorAccessToken);
             break;
@@ -170,7 +170,7 @@ describe('Team module - admin profile', () => {
         const selfProfile = (await requestSelfAdminProfile(actorAccessToken))
           .body as unknown as AdminOwnProfileDataResponseDto;
 
-        expect(selfProfile.auditLog).toEqual(expectedLogs);
+        expect(selfProfile.auditLog.logs).toEqual(expectedLogs);
       });
 
       type Case = {
@@ -219,7 +219,7 @@ describe('Team module - admin profile', () => {
           const adminProfile = (await requestOtherAdminProfile(actorAccessToken, caseTarget.id))
             .body as unknown as AdminOwnProfileDataResponseDto;
 
-          expect(adminProfile.auditLog).toEqual(expectedLogs);
+          expect(adminProfile.auditLog.logs).toEqual(expectedLogs);
         },
       );
     });

@@ -40,6 +40,21 @@
       "buttons": { "primary": "Go to login" }
     }
   },
+  "auditLog": {
+    "labels": { "you": "You", "profileOwner": "Profile owner" },
+    "messages": {
+      "ADMIN": {
+        "actions": {
+          "CREATE": { "actor": "Added new account to system:", "entity": "Account created" }
+        },
+        "events": {
+          "ADMIN_ACCOUNT_CONFIRMED": "Account confirmed",
+          "PASSWORD_CHANGED": "Password changed",
+          "PASSWORD_RESET": "Password reset"
+        }
+      }
+    }
+  },
   "misc": {
     "mainNavigationLabel": "Main navigation",
     "profile": { "label": "{{name}}'s profile", "menu": "Profile menu" }

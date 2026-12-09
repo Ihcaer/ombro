@@ -4,6 +4,7 @@ import { AuditLog, AuditVisibility, AuthAdmin, Prisma } from '@generated/prisma-
 import { EntityType } from '@modules/audit/audit-log-fields.enums.js';
 import { PrismaService } from '@core/database/prisma/prisma.service.js';
 import { AdminPrivileges } from '@core/auth/enums/admin-privileges.js';
+import { AdminDataService } from '@core/auth/services/admin-data/admin-data.service.js';
 
 type AuditLogFindManyArgs = Prisma.AuditLogFindManyArgs;
 
@@ -42,7 +43,11 @@ describe('AuditLogService', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [AuditLogService, { provide: PrismaService, useValue: prismaMock }],
+      providers: [
+        AuditLogService,
+        { provide: PrismaService, useValue: prismaMock },
+        { provide: AdminDataService, useValue: { getAdminsDisplayName: vi.fn() } },
+      ],
     }).compile();
 
     service = module.get<AuditLogService>(AuditLogService);

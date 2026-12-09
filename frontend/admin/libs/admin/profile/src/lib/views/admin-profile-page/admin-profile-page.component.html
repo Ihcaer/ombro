@@ -1,4 +1,19 @@
-<section><profile-admin-card [admin]="adminData()" /></section>
-<!-- TODO: -->
-<!-- timeline -->
-<!-- settings -->
+@let adminCardTitleId = 'admin-profile-card-title';
+@let activityLogId = 'admin-profile-activity-log-title';
+@let accountSettingsId = 'admin-profile-account-settings-title';
+<section [attr.aria-labelledby]="adminCardTitleId">
+  <profile-admin-card [admin]="adminData()" [titleId]="adminCardTitleId" />
+</section>
+<section [attr.aria-labelledby]="activityLogId">
+  <profile-page-activity-log
+    [logs]="activityLogs()"
+    [adminsInfo]="adminsInfo()"
+    [titleId]="activityLogId"
+  />
+</section>
+<section [attr.aria-labelledby]="accountSettingsId">
+  <profile-page-account-settings
+    [titleId]="accountSettingsId"
+    [adminData]="profileSettingsAdminData()"
+  />
+</section>

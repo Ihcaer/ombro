@@ -22,7 +22,7 @@ import {
 import { environment } from '../environments/environment.example';
 import { NoEvalTranslocoTranspiler } from '@ombro/shared/utils/translation-utils';
 import { apiPrefixInterceptor } from './core/interceptors/api-prefix/api-prefix.interceptor';
-import { AUTH_CONFIG } from '../../../../libs/admin/auth/src/lib/auth.token';
+import { AUTH_CONFIG } from '../../../../libs/admin/auth/src/lib/tokens/auth.token';
 
 export const appConfig: ApplicationConfig = {
   providers: [

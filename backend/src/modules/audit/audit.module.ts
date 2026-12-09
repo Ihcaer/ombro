@@ -6,6 +6,7 @@ import { LogOnAdminCreatedListener } from './listeners/team/log-on-admin-created
 import { AuditLogService } from './services/audit-log/audit-log.service.js';
 import { AuditService } from './services/audit/audit.service.js';
 import { AuditBatchWriterService } from './services/audit-batch-writer/audit-batch-writer.service.js';
+import { AuthModule } from '@core/auth/auth.module.js';
 
 const LISTENERS: Provider[] = [LogOnAdminCreatedListener];
 
@@ -21,6 +22,7 @@ const LISTENERS: Provider[] = [LogOnAdminCreatedListener];
         backoff: { type: 'exponential', delay: 2000 },
       },
     }),
+    AuthModule,
   ],
   providers: [AuditService, AuditBatchWriterService, AuditLogService, ...LISTENERS],
   exports: [AuditLogService],

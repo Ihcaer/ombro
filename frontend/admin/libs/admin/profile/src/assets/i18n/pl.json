@@ -1,1 +1,24 @@
-{ "header": { "heading": "Profil", "lead": "" } }
+{
+  "header": { "heading": "Profil", "lead": "" },
+  "sections": {
+    "recentActivity": { "title": "Ostatnia aktywność" },
+    "accountSettings": {
+      "title": "Ustawienia konta",
+      "settings": {
+        "changePassword": {
+          "label": "Zmień hasło",
+          "responseMessages": {
+            "success": {
+              "title": "Hasło zostało zaktualizowane",
+              "description": "Od teraz podczas kolejnego logowania używaj nowego hasła."
+            },
+            "error": {
+              "title": "Nie udało się zapisać nowego hasła",
+              "description": "Sprawdź, czy obecne hasło jest poprawne i czy nowe spełnia wszystkie wymagania bezpieczeństwa, a następnie spróbuj ponownie."
+            }
+          }
+        }
+      }
+    }
+  }
+}

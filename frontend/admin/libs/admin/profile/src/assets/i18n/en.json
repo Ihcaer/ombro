@@ -1,1 +1,24 @@
-{ "header": { "heading": "Profile", "lead": "" } }
+{
+  "header": { "heading": "Profile", "lead": "" },
+  "sections": {
+    "recentActivity": { "title": "Recent activity" },
+    "accountSettings": {
+      "title": "Account settings",
+      "settings": {
+        "changePassword": {
+          "label": "Change password",
+          "responseMessages": {
+            "success": {
+              "title": "Password updated",
+              "description": "Use your new password the next time you log in."
+            },
+            "error": {
+              "title": "Unable to save new password",
+              "description": "Please check that your current password is correct and that your new password meets all security requirements, then try again."
+            }
+          }
+        }
+      }
+    }
+  }
+}

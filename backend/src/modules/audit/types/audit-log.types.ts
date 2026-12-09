@@ -15,3 +15,13 @@ export type AuditLogTypedFields = MapSelected<
 >;
 
 export type AuditLogRecord = Overwrite<AuditLog, AuditLogTypedFields>;
+
+export type AuditLogResource = {
+  id: AuditLogRecord['entityId'];
+  name: string;
+};
+export type AuditLogResourceRefs = Partial<
+  Record<AuditLogTypedFields['entityType'], AuditLogResource[]>
+>;
+
+export type AuditLogExtended = { logs: AuditLogRecord[]; resourceRefs?: AuditLogResourceRefs };

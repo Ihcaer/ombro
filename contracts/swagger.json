@@ -1056,6 +1056,49 @@
           "createdAt"
         ]
       },
+      "AuditLogResourceDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "AuditLogResourceRefsDto": {
+        "type": "object",
+        "properties": {
+          "ADMIN": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditLogResourceDto"
+            }
+          }
+        }
+      },
+      "AuditLogsDto": {
+        "type": "object",
+        "properties": {
+          "logs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditLogRecordDto"
+            }
+          },
+          "resourceRefs": {
+            "$ref": "#/components/schemas/AuditLogResourceRefsDto"
+          }
+        },
+        "required": [
+          "logs"
+        ]
+      },
       "AdminOwnProfileDataResponseDto": {
         "type": "object",
         "properties": {
@@ -1063,10 +1106,7 @@
             "$ref": "#/components/schemas/AdminOwnProfileDto"
           },
           "auditLog": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AuditLogRecordDto"
-            }
+            "$ref": "#/components/schemas/AuditLogsDto"
           }
         },
         "required": [
@@ -1139,10 +1179,7 @@
             "$ref": "#/components/schemas/AdminProfileDto"
           },
           "auditLog": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AuditLogRecordDto"
-            }
+            "$ref": "#/components/schemas/AuditLogsDto"
           }
         },
         "required": [

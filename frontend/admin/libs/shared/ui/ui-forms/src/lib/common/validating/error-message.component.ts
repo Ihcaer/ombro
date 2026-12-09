@@ -8,7 +8,7 @@ import { parseTranslationMessage } from '@ombro/shared/utils/translation-utils';
   template: `<small class="error-message" [class.active]="!!errorMessage()">
     {{
       translatedMessage()
-        ? (translatedMessage()!.key | transloco: translatedMessage()?.params)
+        ? (translatedMessage()!.key | transloco: translatedMessage()!.params)
         : '&nbsp;'
     }}
   </small>`,

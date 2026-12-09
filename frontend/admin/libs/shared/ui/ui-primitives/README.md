@@ -104,6 +104,40 @@ To display header and/or footer, use `<ng-template>` with appropriate reference 
 | :---------- | :-------- | :------ | :------------------------------------------------------------------- |
 | `highlight` | `boolean` | `false` | Toggles the visibility of the card's highlight bar on the left side. |
 
+---
+
+### User Avatar Badge
+
+Used to display a link showing an avatar and a username. Uses `Avatar` component from this library.
+
+#### Usage
+
+```ts
+import { UserAvatarBadgeComponent } from '@ombro/shared/ui-primitives';
+
+@Component({
+  imports: [UserAvatarBadgeComponent],
+  // other component properties
+})
+```
+
+```html
+<ombro-primitive-user-avatar-badge
+  [avatarUrl]="exampleAvatarUrl()"
+  [name]="exampleUsername()"
+  [profileLink]="exampleLink()"
+/>
+```
+
+**Possible inputs:**
+
+| Input         | Type             | Default | Description                                                                          |
+| :------------ | :--------------- | :------ | :----------------------------------------------------------------------------------- |
+| `avatarUrl`   | `string \| null` |         | Url to avatar.                                                                       |
+| `profileLink` | `string \| null` |         | Link to user's profile.                                                              |
+| `name`        | `string \| null` | `null`  | Username to display in badge and for avatar fallback if `avatarUrl` is not provided. |
+| `onlyAvatar`  | `boolean`        | `false` | Toggles displaying of username.                                                      |
+
 ## Adding new components
 
 To add new component follow the steps bellow:
@@ -115,7 +149,7 @@ npx nx g @nx/angular:component libs/shared/ui-primitives/src/lib/[component_name
 ```
 
 - `[component_name]` value should be changed to new component name.
-- `--style` flag can take following values: `scss`, `css`, `none`.
+- `--style` flag can take following values: `scss`, `css`, `none` (default `scss`).
 
 2. Export the component in the main [`index.ts`](./src/index.ts).
 3. Update this `README.md` file under the **Components included** section.
