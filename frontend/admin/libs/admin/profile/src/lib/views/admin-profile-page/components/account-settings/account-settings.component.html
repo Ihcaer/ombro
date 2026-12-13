@@ -1,0 +1,29 @@
+@let admin = adminData();
+<ombro-primitive-card *transloco="let t; prefix: 'profile.sections.accountSettings'">
+  <ng-template #header>
+    <h2 [id]="titleId()">{{ t('title') }}</h2>
+  </ng-template>
+
+  <div class="flex flex-col gap-(--p-custom-primitive-spacing-2)">
+    <div class="setting-section">
+      <p class="setting-label">{{ passwordSettingLabel() }}</p>
+      <button
+        pButton
+        [severity]="$any('neutral')"
+        raised
+        type="button"
+        (click)="isPasswordChangeDialogOpen.set(true)"
+        class="max-w-[7.5rem]"
+      >
+        {{ t('settings.changePassword.label') }}
+      </button>
+    </div>
+  </div>
+</ombro-primitive-card>
+
+@if (admin?.handle; as handle) {
+  <profile-settings-dialog-password-change
+    [(isVisible)]="isPasswordChangeDialogOpen"
+    [handle]="handle"
+  />
+}

@@ -7,7 +7,7 @@ $shadowBlur: var(--p-custom-primitive-blur-lg);
 $shadowColor: var(--p-custom-semantic-misc-shadow-color-default);
 
 :host {
-  background-color: color-mix(in srgb, $bgColor, transparent);
+  background-color: color-mix(in oklch, $bgColor, transparent);
   box-shadow: $shadowOffsetX $shadowOffsetY $shadowBlur $shadowColor;
 }
 

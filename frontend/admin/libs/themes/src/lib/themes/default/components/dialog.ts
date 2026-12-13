@@ -21,8 +21,7 @@ export const dialog: DialogDesignTokens & AdditionalDialogDesignTokens = {
     borderColor: '{customSemantic.surface.panel.border.color}',
     color: '{text.color}',
     borderRadius: '{borderRadius.2xl}',
-    shadow:
-      '0 {customPrimitive.shadow-offset.10} {customPrimitive.blur.2xl} rgba(86, 133, 199, 0.1)',
+    shadow: '0 {customPrimitive.shadow-offset.10} {customPrimitive.blur.2xl} rgb(86 133 199 / 0.1)',
   },
   header: { padding: `${padding} ${padding} 0`, gap: '{customPrimitive.spacing.2}' },
   title: {
@@ -35,7 +34,7 @@ export const dialog: DialogDesignTokens & AdditionalDialogDesignTokens = {
     backdropBlur: '{customPrimitive.blur.lg}',
     headerIconSize: '{customPrimitive.fontSize.28}',
     titleColor: '{text.colorEmphasis}',
-    maskBackground: 'rgba(0, 0, 0, 0.5)',
+    maskBackground: 'rgb(0 0 0 / 0.5)',
     contentFontSize: '{customSemantic.fontSize.body.md}',
     margin: '{customPrimitive.spacing.5}',
     buttonFontSize: '{customSemantic.fontSize.body.md}',

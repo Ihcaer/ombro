@@ -3,7 +3,7 @@ import { RequestPasswordResetComponent } from './pages/password-reset/request-pa
 import { ResetPasswordComponent } from './pages/password-reset/reset-password/reset-password.component';
 import { FinalizeRegistrationComponent } from './pages/finalize-registration/finalize-registration.component';
 import { AUTH_PAGE_PATHS } from './auth-paths';
-import { AppRoutes } from '../../core/config/types/routing.types';
+import { AppRoutes } from '@ombro/admin/utils/routing-config';
 
 const authRoutes: AppRoutes = [
   { path: '', redirectTo: AUTH_PAGE_PATHS.LOGIN, pathMatch: 'full' },

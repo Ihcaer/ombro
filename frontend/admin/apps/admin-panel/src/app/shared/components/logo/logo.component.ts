@@ -1,7 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { translateSignal } from '@jsverse/transloco';
 import { TranslocoRootScopeService } from '@ombro/shared/utils/translation-utils';
 
 export type logoTypes = 'wordmark' | 'lettermark';
@@ -9,7 +8,6 @@ export type logoTypes = 'wordmark' | 'lettermark';
 @Component({
   selector: 'app-logo',
   imports: [RouterLink, NgTemplateOutlet],
-  providers: [TranslocoRootScopeService],
   templateUrl: './logo.component.html',
   styleUrl: './logo.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

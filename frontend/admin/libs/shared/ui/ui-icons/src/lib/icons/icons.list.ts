@@ -82,6 +82,7 @@ const systemIconsSet = [
   'commit',
   'language',
 ] as const;
+const blogIconsSet = ['edit_note'] as const;
 
 export const MATERIAL_ICONS = [
   ...navigationIconsSet,
@@ -90,6 +91,7 @@ export const MATERIAL_ICONS = [
   ...filesContentIconsSet,
   ...statusInfoIconsSet,
   ...systemIconsSet,
+  ...blogIconsSet,
 ] as const;
 export type MaterialIconName = (typeof MATERIAL_ICONS)[number];
 

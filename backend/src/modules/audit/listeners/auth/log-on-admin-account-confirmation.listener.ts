@@ -8,9 +8,11 @@ import {
 } from '@core/auth/types/admin.types.js';
 import { PrivilegesUtils } from '@core/auth/utils/privileges.utils.js';
 import { CreateLogDto } from '@modules/audit/dto/create-log.dto.js';
-import { buildChanges } from '../helpers/build-diff.js';
-import { Changes } from '@modules/audit/audit-log-fields.types.js';
+import { buildChanges } from '../../helpers/build-diff.js';
+import { Changes } from '@modules/audit/types/audit-log-fields.types.js';
 import { LogJobsAuthModule } from '@modules/audit/audit-queue.constants.js';
+import { Action, EntityType, Module } from '@modules/audit/audit-log-fields.enums.js';
+import { AuthMetadataEvent } from '@modules/audit/dto/models/metadata-property/audit-log-metadata-field.enums.js';
 
 type AdminWithTranslatedPrivileges = Omit<FullAdminWithoutPasswordAndTimers, 'privileges'> &
   AdminPrivilegeTranslatedField;
@@ -33,16 +35,18 @@ export class LogOnAdminAccountConfirmationListener extends AuditBaseListener<Adm
       before: admin,
       after: updatedAdmin,
     });
+    const adminId = String(admin.id);
 
     const log: CreateLogDto = {
-      actorId: String(admin.id),
+      actorId: adminId,
       actorType: 'ADMIN',
-      entityType: 'ADMIN',
-      entityId: String(admin.id),
+      entityType: EntityType.ADMIN,
+      entityId: adminId,
       visibility: 'MANAGER',
-      module: 'AUTH',
-      action: 'UPDATE',
+      module: Module.AUTH,
+      action: Action.OTHER,
       changes,
+      metadata: { eventType: AuthMetadataEvent.ADMIN_ACCOUNT_CONFIRMED },
     };
     this.auditService.log({ name: LogJobsAuthModule.ADMIN_ACCOUNT_CONFIRMED, log });
   }

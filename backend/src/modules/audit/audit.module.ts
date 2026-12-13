@@ -1,9 +1,12 @@
 import { PrismaModule } from '@core/database/prisma/prisma.module.js';
 import { Module, Provider } from '@nestjs/common';
-import { AuditService } from './audit.service.js';
 import { BullModule } from '@nestjs/bullmq';
 import { AUDIT_QUEUE_NAME } from './audit-queue.constants.js';
 import { LogOnAdminCreatedListener } from './listeners/team/log-on-admin-created.listener.js';
+import { AuditLogService } from './services/audit-log/audit-log.service.js';
+import { AuditService } from './services/audit/audit.service.js';
+import { AuditBatchWriterService } from './services/audit-batch-writer/audit-batch-writer.service.js';
+import { AuthModule } from '@core/auth/auth.module.js';
 
 const LISTENERS: Provider[] = [LogOnAdminCreatedListener];
 
@@ -19,7 +22,9 @@ const LISTENERS: Provider[] = [LogOnAdminCreatedListener];
         backoff: { type: 'exponential', delay: 2000 },
       },
     }),
+    AuthModule,
   ],
-  providers: [AuditService, ...LISTENERS],
+  providers: [AuditService, AuditBatchWriterService, AuditLogService, ...LISTENERS],
+  exports: [AuditLogService],
 })
 export class AuditModule {}

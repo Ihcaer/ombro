@@ -1,0 +1,12 @@
+@use 'functions';
+
+.setting-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .setting-label {
+    font-size: functions.pxToRem(13px);
+    color: var(--p-text-color-muted);
+  }
+}

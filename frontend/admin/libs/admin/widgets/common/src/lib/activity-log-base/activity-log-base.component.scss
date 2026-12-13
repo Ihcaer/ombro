@@ -1,0 +1,27 @@
+::ng-deep {
+  .p-timeline-event {
+    &:last-child .p-timeline-event-content {
+      margin-bottom: 0;
+    }
+
+    .p-timeline-event-opposite {
+      display: none;
+    }
+    .p-timeline-event-content {
+      margin-bottom: var(--p-custom-primitive-spacing-4);
+      padding-right: 0;
+    }
+  }
+}
+
+.p-timeline-event-marker::before {
+  background: var(--marker-color);
+}
+
+.log-shell {
+  border-radius: var(--p-custom-semantic-surface-raised-border-radius);
+  border: var(--p-custom-semantic-surface-raised-border-width)
+    var(--p-custom-semantic-surface-raised-border-style)
+    var(--p-custom-semantic-surface-raised-border-color);
+  padding: var(--p-custom-primitive-spacing-4);
+}

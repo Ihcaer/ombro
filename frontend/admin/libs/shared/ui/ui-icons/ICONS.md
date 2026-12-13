@@ -81,6 +81,7 @@ This list contains all icons available in this library.
 | **System**            | Event              |               ![event](https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/event/default/40px.svg)               | `"event"`               |
 | **System**            | Commit             |              ![commit](https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/commit/default/40px.svg)              | `"commit"`              |
 | **System**            | Language           |            ![language](https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/language/default/40px.svg)            | `"language"`            |
+| **Blog**              | Edi Note           |           ![edit_note](https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/edit_note/default/40px.svg)           | `"edit_note"`           |
 
 ### B. Custom icons (SVG)
 

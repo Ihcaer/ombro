@@ -1,0 +1,89 @@
+<ombro-primitive-card [highlight]="true">
+  <div class="flex flex-col gap-(--p-custom-primitive-spacing-8)">
+    @let admin = adminData();
+    <div class="flex items-center gap-(--p-custom-primitive-spacing-5)">
+      @let displayName = admin?.displayName ?? null;
+      @let avatarSize = '6.25rem';
+      <div
+        [style.--profile-avatar-size]="avatarSize"
+        class="relative h-(--profile-avatar-size) w-(--profile-avatar-size)"
+      >
+        <ombro-primitive-avatar
+          [imageUrl]="admin?.avatarUrl ?? null"
+          [name]="displayName"
+          [size]="avatarSize"
+        />
+        @if (admin?.verification; as verification) {
+          <div class="absolute right-[0px] bottom-[0px]">
+            <ombro-awc-verification-badge
+              [verification]="verification"
+              [size]="24"
+              [solid]="true"
+            />
+          </div>
+        }
+      </div>
+      <div class="flex flex-col gap-(--p-custom-primitive-spacing-1)">
+        @if (admin) {
+          <h2 [id]="titleId()" class="text-(--p-text-color-emphasis)">{{ displayName }}</h2>
+        } @else {
+          <p-skeleton width="7rem" height="1.5rem" />
+        }
+        @if (!admin) {
+          <p-skeleton width="5rem" height="1.5rem" />
+        } @else if (admin.handleName) {
+          <p class="text-(length:--p-custom-primitive-font-size-16) text-(--p-text-color-muted)">
+            {{ '@' + admin!.handleName }}
+          </p>
+        } @else {
+          &nbsp;
+        }
+      </div>
+    </div>
+    <div>
+      <div class="flex flex-col gap-(--p-custom-primitive-spacing-3)">
+        <h3 class="label font-medium! uppercase" [style.font-size]="pxToRem(13)">
+          {{ privilegesHeadingTranslation() }}
+        </h3>
+        <ul class="flex flex-wrap gap-(--p-custom-primitive-spacing-2)">
+          @if (!admin) {
+            @for (i of [1, 2, 3, 4]; track $index) {
+              <li>
+                <p-skeleton
+                  [height]="pxToRem(35)"
+                  [width]="pxToRem([120, 100, 80, 115, 90][$index % 5])"
+                />
+              </li>
+            }
+          } @else {
+            @for (privilege of privileges(); track $index) {
+              <li><profile-admin-card-privilege-chip [privilege]="privilege" /></li>
+            }
+          }
+        </ul>
+      </div>
+      <p-divider class="my-(--p-custom-primitive-spacing-6)" />
+      <dl class="flex flex-col gap-[10px]">
+        <div>
+          <dt class="label details-label">{{ emailLabel() }}</dt>
+          @if (admin?.email; as email) {
+            <dd>{{ email }}</dd>
+          } @else {
+            <ng-container [ngTemplateOutlet]="detailsValueSkeleton" />
+          }
+        </div>
+        <div>
+          <dt class="label details-label">{{ lastLoginLabel() }}</dt>
+          @if (admin?.lastLogged; as lastLogin) {
+            <dd>{{ dateFormatterService.formatRelativeDateTime(lastLogin)() }}</dd>
+          } @else {
+            <ng-container [ngTemplateOutlet]="detailsValueSkeleton" />
+          }
+        </div>
+      </dl>
+    </div>
+    <!-- buttons placeholder -->
+  </div>
+</ombro-primitive-card>
+
+<ng-template #detailsValueSkeleton><p-skeleton [height]="pxToRem(18)" width="10rem" /></ng-template>

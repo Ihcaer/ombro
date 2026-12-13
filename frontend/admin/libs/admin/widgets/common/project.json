@@ -1,0 +1,13 @@
+{
+  "name": "admin-widgets-common",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/admin/widgets/common/src",
+  "prefix": "ombro-awc",
+  "projectType": "library",
+  "tags": ["scope:admin", "type:widget"],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

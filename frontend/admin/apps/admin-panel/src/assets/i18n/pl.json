@@ -8,6 +8,7 @@
     "forms": {
       "labels": {
         "handleOrEmail": "Nazwa użytkownika lub e-mail",
+        "currentPassword": "Aktualne hasło",
         "newPassword": "Nowe hasło",
         "repeatNewPassword": "Powtórz nowe hasło",
         "newHandle": "Nowa nazwa użytkownika"
@@ -36,6 +37,7 @@
       }
     },
     "dialogs": { "languageChange": { "heading": "Wybrany język" } },
+    "date": { "today": "Dzisiaj", "yesterday": "Wczoraj" },
     "misc": {
       "loading": "Ładowanie...",
       "mainPageLabel": "Strona główna panelu"

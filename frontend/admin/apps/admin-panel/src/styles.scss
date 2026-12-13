@@ -13,6 +13,7 @@ body {
   font-style: normal;
   margin: 0;
   font-size: variables.$body-font-size;
+  color: var(--p-text-color);
 }
 
 @each $tag, $styles in variables.$headings-config {
@@ -33,7 +34,7 @@ p {
 }
 
 a {
-  color: var(--p-primary-200);
+  color: var(--p-text-color-link);
   cursor: pointer;
 
   &:hover {
@@ -41,8 +42,12 @@ a {
   }
 }
 
+button {
+  line-height: normal;
+}
+
 [popover] {
-  background-color: color-mix(in srgb, var(--p-custom-primitive-color-grey-700) 60%, transparent);
+  background-color: color-mix(in oklch, var(--p-custom-primitive-color-grey-700) 60%, transparent);
   border-radius: var(--p-border-radius-md);
   backdrop-filter: blur(var(--p-custom-primitive-blur-md));
 }
