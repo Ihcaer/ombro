@@ -1,5 +1,5 @@
 @if (profileLink(); as url) {
-  <a [routerLink]="url" class="layout">
+  <a [routerLink]="url" class="layout hover:no-underline!">
     <ng-container *ngTemplateOutlet="content; context: { $implicit: url, name: name() }" />
   </a>
 } @else {
@@ -12,7 +12,7 @@
   <ombro-primitive-avatar [imageUrl]="imageUrl" [name]="name" [size]="'1.25rem'" />
   @if (!onlyAvatar()) {
     @if (name) {
-      <p>{{ name }}</p>
+      <p class="initials">{{ name }}</p>
     } @else {
       <p-skeleton [height]="`${21 / 16}rem`" width="6rem" />
     }

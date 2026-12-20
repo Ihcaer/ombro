@@ -3,3 +3,7 @@
   align-items: center;
   gap: var(--p-custom-primitive-spacing-2);
 }
+
+a:hover .initials {
+  text-decoration: underline;
+}

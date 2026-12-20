@@ -80,8 +80,8 @@ export class ActivityLogBaseComponent {
 
     const branchTranslations = translations[branch];
     const translation = eventType
-      ? branchTranslations.events[eventType]
-      : (branchTranslations.actions[action] ?? null);
+      ? branchTranslations?.events[eventType]
+      : (branchTranslations?.actions[action] ?? null);
 
     if (typeof translation === 'string') {
       return { message: translation, showEntity: false };
