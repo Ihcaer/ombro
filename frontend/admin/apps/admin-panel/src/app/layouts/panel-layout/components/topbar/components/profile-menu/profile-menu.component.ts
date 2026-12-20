@@ -36,7 +36,9 @@ export class ProfileMenuComponent {
         name: 'panel.pages.profile',
         icon: 'account_circle',
         path:
-          adminId !== null ? fillRouteParam(PANEL_PATHS.ADMIN_PROFILE, { id: adminId }) : undefined,
+          adminId !== null
+            ? '/' + fillRouteParam(PANEL_PATHS.ADMIN_PROFILE, { id: adminId })
+            : undefined,
       },
       {
         name: 'panel.actions.signOut',
