@@ -272,7 +272,7 @@
       }
     },
     "/public/auth/recovery/reset": {
-      "post": {
+      "patch": {
         "operationId": "PasswordResetController_passwordReset",
         "parameters": [],
         "requestBody": {
@@ -316,6 +316,332 @@
         "summary": "Resets password.",
         "tags": [
           "AuthPasswordReset"
+        ]
+      }
+    },
+    "/admin/auth/change-password": {
+      "patch": {
+        "operationId": "AuthAdminController_changePassword",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePasswordRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "HealthController_check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The Health Check is successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok",
+                        "degraded"
+                      ],
+                      "example": "ok"
+                    },
+                    "info": {
+                      "type": "object",
+                      "example": {
+                        "database": {
+                          "status": "up",
+                          "responseTime": 12
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "up",
+                              "degraded",
+                              "down"
+                            ]
+                          },
+                          "responseTime": {
+                            "type": "number",
+                            "description": "Time the health indicator took to respond, in ms"
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "error": {
+                      "type": "object",
+                      "example": {},
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "up",
+                              "degraded",
+                              "down"
+                            ]
+                          },
+                          "responseTime": {
+                            "type": "number",
+                            "description": "Time the health indicator took to respond, in ms"
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "details": {
+                      "type": "object",
+                      "example": {
+                        "database": {
+                          "status": "up",
+                          "responseTime": 12
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "up",
+                              "degraded",
+                              "down"
+                            ]
+                          },
+                          "responseTime": {
+                            "type": "number",
+                            "description": "Time the health indicator took to respond, in ms"
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The Health Check is not successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "error",
+                        "shutting_down"
+                      ],
+                      "example": "error"
+                    },
+                    "info": {
+                      "type": "object",
+                      "example": {
+                        "database": {
+                          "status": "up",
+                          "responseTime": 12
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "up",
+                              "degraded",
+                              "down"
+                            ]
+                          },
+                          "responseTime": {
+                            "type": "number",
+                            "description": "Time the health indicator took to respond, in ms"
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "error": {
+                      "type": "object",
+                      "example": {
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect",
+                          "responseTime": 3005
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "up",
+                              "degraded",
+                              "down"
+                            ]
+                          },
+                          "responseTime": {
+                            "type": "number",
+                            "description": "Time the health indicator took to respond, in ms"
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      "nullable": true
+                    },
+                    "details": {
+                      "type": "object",
+                      "example": {
+                        "database": {
+                          "status": "up",
+                          "responseTime": 12
+                        },
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect",
+                          "responseTime": 3005
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "up",
+                              "degraded",
+                              "down"
+                            ]
+                          },
+                          "responseTime": {
+                            "type": "number",
+                            "description": "Time the health indicator took to respond, in ms"
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/admin/team/profile/me": {
+      "get": {
+        "operationId": "AdminProfileController_getAdminOwnData",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOwnProfileDataResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "TeamAdminProfile"
+        ]
+      }
+    },
+    "/admin/team/profile/{id}": {
+      "get": {
+        "operationId": "AdminProfileController_getAdminProfileData",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminProfileDataResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "TeamAdminProfile"
         ]
       }
     }
@@ -534,6 +860,9 @@
       "CreateAdminResponseDto": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "number"
+          },
           "displayName": {
             "type": "string"
           },
@@ -555,6 +884,7 @@
           }
         },
         "required": [
+          "id",
           "displayName",
           "email",
           "privileges"
@@ -586,6 +916,275 @@
         "required": [
           "password",
           "token"
+        ]
+      },
+      "ChangePasswordRequestDto": {
+        "type": "object",
+        "properties": {
+          "currentPassword": {
+            "type": "string"
+          },
+          "newPassword": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "currentPassword",
+          "newPassword"
+        ]
+      },
+      "AdminOwnProfileDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "lastLogged": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "email",
+          "lastLogged"
+        ]
+      },
+      "AuditLogAuthMetadataDto": {
+        "type": "object",
+        "properties": {
+          "eventType": {
+            "type": "string",
+            "enum": [
+              "ADMIN_ACCOUNT_CONFIRMED",
+              "PASSWORD_CHANGED",
+              "PASSWORD_RESET"
+            ]
+          }
+        }
+      },
+      "AuditLogRecordDto": {
+        "type": "object",
+        "properties": {
+          "changes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "to": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "metadata": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AuditLogAuthMetadataDto"
+              }
+            ]
+          },
+          "id": {
+            "type": "number"
+          },
+          "actorId": {
+            "type": "string",
+            "nullable": true
+          },
+          "actorType": {
+            "type": "string",
+            "enum": [
+              "ADMIN",
+              "SYSTEM",
+              "CRON"
+            ]
+          },
+          "module": {
+            "type": "string",
+            "enum": [
+              "AUTH",
+              "TEAM"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "CREATE",
+              "UPDATE",
+              "DELETE",
+              "OTHER"
+            ]
+          },
+          "entityType": {
+            "type": "string",
+            "enum": [
+              "ADMIN"
+            ]
+          },
+          "entityId": {
+            "type": "string"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "SUPER_ADMIN",
+              "PRIVATE",
+              "ACTOR_AND_TARGET",
+              "MANAGER",
+              "PUBLIC"
+            ]
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "actorId",
+          "actorType",
+          "module",
+          "action",
+          "entityType",
+          "entityId",
+          "visibility",
+          "createdAt"
+        ]
+      },
+      "AuditLogResourceDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "AuditLogResourceRefsDto": {
+        "type": "object",
+        "properties": {
+          "ADMIN": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditLogResourceDto"
+            }
+          }
+        }
+      },
+      "AuditLogsDto": {
+        "type": "object",
+        "properties": {
+          "logs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditLogRecordDto"
+            }
+          },
+          "resourceRefs": {
+            "$ref": "#/components/schemas/AuditLogResourceRefsDto"
+          }
+        },
+        "required": [
+          "logs"
+        ]
+      },
+      "AdminOwnProfileDataResponseDto": {
+        "type": "object",
+        "properties": {
+          "adminProfile": {
+            "$ref": "#/components/schemas/AdminOwnProfileDto"
+          },
+          "auditLog": {
+            "$ref": "#/components/schemas/AuditLogsDto"
+          }
+        },
+        "required": [
+          "adminProfile",
+          "auditLog"
+        ]
+      },
+      "AdminProfileDto": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "handleName": {
+            "type": "string",
+            "nullable": true
+          },
+          "avatarUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string"
+          },
+          "privileges": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ADMINS_MANAGE",
+                "FILE_MANAGE",
+                "BLOG_MANAGE",
+                "SUPER_ADMIN",
+                "OWNER"
+              ]
+            }
+          },
+          "lastLogged": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "verification": {
+            "type": "string",
+            "enum": [
+              "VERIFIED",
+              "WAITING",
+              "NON_VERIFIED"
+            ]
+          },
+          "isActivated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "displayName",
+          "handleName",
+          "avatarUrl",
+          "email",
+          "privileges",
+          "lastLogged",
+          "verification",
+          "isActivated"
+        ]
+      },
+      "AdminProfileDataResponseDto": {
+        "type": "object",
+        "properties": {
+          "adminProfile": {
+            "$ref": "#/components/schemas/AdminProfileDto"
+          },
+          "auditLog": {
+            "$ref": "#/components/schemas/AuditLogsDto"
+          }
+        },
+        "required": [
+          "adminProfile",
+          "auditLog"
         ]
       }
     }

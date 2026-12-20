@@ -1,0 +1,13 @@
+{
+  "name": "routing-config",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/admin/utils/routing-config/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": ["scope:admin", "type:util"],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

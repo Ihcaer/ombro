@@ -5,18 +5,19 @@ import {
   Logger,
   UnprocessableEntityException,
 } from '@nestjs/common';
-import { AuthTokenService } from '../auth-token/auth-token.service';
-import { Prisma } from '@generated/prisma-client';
-import { PrismaService } from '@core/database/prisma/prisma.service';
+import { AuthTokenService } from '../auth-token/auth-token.service.js';
+import { Prisma } from '@generated/prisma-client/client.js';
+import { PrismaService } from '@core/database/prisma/prisma.service.js';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { AdminPasswordResetRequestEvent } from '@core/auth/events/admin-password-reset-request.event';
-import { ResetPasswordRequestDto } from '@core/auth/dto';
-import { OneTimeTokenContext } from '@core/auth/types/one-time-token.types';
-import { HashService } from '@shared/hash/hash.service';
-import { PASSWORD_SALT_ROUNDS } from '@core/auth/auth.constants';
-import { PASSWORD_STRENGTH_VALIDATOR } from '@core/auth/providers/password-strength.provider';
-import type { PasswordStrengthValidatorFn } from '@core/auth/providers/password-strength.provider';
-import { AdminWithoutPreferences } from '@core/auth/types/admin.types';
+import { AdminPasswordResetRequestEvent } from '@core/auth/events/admin-password-reset-request.event.js';
+import { ResetPasswordRequestDto } from '@core/auth/dto/index.js';
+import { OneTimeTokenContext } from '@core/auth/types/one-time-token.types.js';
+import { HashService } from '@shared/hash/hash.service.js';
+import { PASSWORD_SALT_ROUNDS } from '@core/auth/auth.constants.js';
+import { PASSWORD_STRENGTH_VALIDATOR } from '@core/auth/providers/password-strength.provider.js';
+import type { PasswordStrengthValidatorFn } from '@core/auth/providers/password-strength.provider.js';
+import { AdminWithoutPreferences } from '@core/auth/types/admin.types.js';
+import { PasswordRecoveryCompletedEvent } from '@core/auth/events/password-recovery-completed.event.js';
 
 @Injectable()
 export class PasswordResetService {
@@ -121,6 +122,7 @@ export class PasswordResetService {
     );
     await this.tokenService.validateOneTimeToken(tokenContext, 'PASSWORD_RESET');
 
+    const adminId = tokenContext.adminId;
     const { admin } = tokenContext;
     if (!admin) {
       this.logger.error(
@@ -148,7 +150,7 @@ export class PasswordResetService {
     try {
       await this.prismaService.$transaction([
         this.prismaService.authAdmin.update({
-          where: { id: tokenContext.adminId },
+          where: { id: adminId },
           data: { password: hashedPassword },
           select: { id: true },
         }),
@@ -169,7 +171,7 @@ export class PasswordResetService {
             break;
           case 'AuthOneTimeToken':
             this.logger.error(
-              'resetPasswordByToken() do not have needed one time token to proceed request.',
+              'resetPasswordByToken() do not have needed One Time Token to proceed request.',
             );
             break;
         }
@@ -180,5 +182,16 @@ export class PasswordResetService {
       }
       throw error;
     }
+
+    // Additional event
+    const eventName = PasswordRecoveryCompletedEvent.EVENT_NAME;
+    const wasEventHandled = this.eventEmitter.emit(
+      eventName,
+      new PasswordRecoveryCompletedEvent({ adminId }),
+    );
+    if (!wasEventHandled)
+      this.logger.error(
+        `The ${eventName} event was emitted but no one received it. Admin (User) ID ${adminId ?? 'unknown'}`,
+      );
   }
 }

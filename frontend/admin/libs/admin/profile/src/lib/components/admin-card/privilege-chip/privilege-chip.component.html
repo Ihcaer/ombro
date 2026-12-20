@@ -1,0 +1,14 @@
+@let privilege = privilegeData();
+<p-chip
+  [style]="{
+    'background-color': privilege?.styles.bg,
+    'border-color': privilege?.styles.borderColor,
+    color: privilege?.styles.color,
+  }"
+  class="gap-[6px] rounded-(--p-border-radius-sm) border px-(--p-custom-primitive-spacing-3) py-[6px]"
+>
+  @if (privilege?.icon; as iconName) {
+    <ombro-icon [name]="iconName" />
+  }
+  <span>{{ privilege?.label }}</span>
+</p-chip>

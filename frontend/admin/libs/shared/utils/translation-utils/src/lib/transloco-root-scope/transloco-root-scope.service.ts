@@ -4,7 +4,7 @@ import { TranslocoService } from '@jsverse/transloco';
 
 type TranslationParams = Record<string, unknown>;
 
-@Service({ autoProvided: false })
+@Service()
 export class TranslocoRootScopeService {
   private readonly transloco = inject(TranslocoService);
 

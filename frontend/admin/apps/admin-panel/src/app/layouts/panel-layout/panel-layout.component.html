@@ -1,6 +1,6 @@
 <div
   [class]="isSideMenuCollapsed() ? 'grid-cols-[4.25rem_1fr]' : 'grid-cols-[13.5rem_1fr]'"
-  class="layout transition-grid-cols grid h-dvh w-screen grid-rows-[6.25rem_1fr] gap-x-(--p-custom-semantic-surface-primary-gap-horizontal) gap-y-(--p-custom-semantic-surface-primary-gap-vertical) p-(--p-custom-semantic-surface-primary-padding) duration-(--transition-duration) ease-out"
+  class="layout transition-grid-cols grid h-dvh w-screen grid-rows-[6.25rem_1fr] gap-x-(--p-custom-semantic-surface-base-gap-horizontal) gap-y-(--p-custom-semantic-surface-base-gap-vertical) p-(--p-custom-semantic-surface-base-padding) duration-(--transition-duration) ease-out"
 >
   <ng-container>
     <app-panel-layout-sidebar [(isCollapsed)]="isSideMenuCollapsed" class="row-span-full" />
@@ -9,6 +9,27 @@
     <app-panel-layout-topbar />
     <ombro-breadcrumb />
   </div>
-  <main><router-outlet /></main>
+  <main>
+    @let header = headingData();
+    @let portal = headerPortal.portal();
+    @if (header || portal) {
+      <header
+        class="mt-(--p-custom-primitive-spacing-8) mb-(--p-custom-primitive-spacing-6) flex items-end justify-between"
+      >
+        @if (header) {
+          <div class="flex flex-col gap-(--p-custom-primitive-spacing-2)">
+            <h1 class="text-(--p-text-color-emphasis)">{{ header!.heading }}</h1>
+            @if (header!.lead; as lead) {
+              <p class="text-(--p-text-color)">{{ lead }}</p>
+            }
+          </div>
+        }
+        @if (portal) {
+          <div><ng-template [cdkPortalOutlet]="portal" /></div>
+        }
+      </header>
+    }
+    <router-outlet />
+  </main>
 </div>
 <app-panel-session-expired-modal [(isVisible)]="isDialogOpen" (onClose)="onDialogClose()" />

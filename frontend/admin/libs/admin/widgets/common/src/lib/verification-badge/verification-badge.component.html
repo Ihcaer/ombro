@@ -1,0 +1,12 @@
+<div
+  [style.--verification-icon-color]="icon().color"
+  class="text-(--verification-icon-color)"
+  [class]="
+    solid()
+      ? 'rounded-full border-2 border-(--verification-icon-color) bg-(--p-custom-primitive-color-brand-blue-700)/90 p-[2px]'
+      : ''
+  "
+  [pTooltip]="verificationTooltip()"
+>
+  <ombro-icon [name]="icon().name" [size]="size()" />
+</div>

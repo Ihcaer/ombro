@@ -1,8 +1,9 @@
-import { Prisma } from '@generated/prisma-client';
+import { AuthRefreshToken, Prisma } from '@generated/prisma-client/client.js';
 import { Injectable } from '@nestjs/common';
-import { AdminData, AdminWithPassword, Identifier } from './types/admin.types';
-import { PrismaService } from '@core/database/prisma/prisma.service';
-import { RefreshTokenMetadata, RefreshTokenMetadataTable } from './types/jwt.types';
+import { AdminData, AdminWithPassword, Identifier } from './types/admin.types.js';
+import { PrismaService } from '@core/database/prisma/prisma.service.js';
+import { RefreshTokenMetadata, RefreshTokenMetadataTable } from './types/jwt.types.js';
+import { AuthAdminUpdateInput } from '@generated/prisma-client/models.js';
 
 type AdminDataWithRefreshTokens = AdminData & { refreshTokens: RefreshTokenMetadataTable };
 
@@ -89,14 +90,22 @@ export class AuthAdminRepository {
     });
   }
 
-  async saveRefreshToken(adminId: AdminData['id'], hash: string, expiresAt: Date): Promise<void> {
+  async saveRefreshToken(
+    adminId: AdminData['id'],
+    sessionId: AuthRefreshToken['sessionId'],
+    hash: string,
+    expiresAt: Date,
+    updateLastLogged: boolean,
+  ): Promise<void> {
+    const lastLogged: AuthAdminUpdateInput = updateLastLogged ? { lastLogged: new Date() } : {};
+
     await this.prisma.authAdmin.update({
       where: { id: adminId },
       data: {
-        lastLogged: new Date(),
         refreshTokens: {
-          create: { refreshTokenHash: hash, expiresAt },
+          create: { sessionId, refreshTokenHash: hash, expiresAt },
         },
+        ...lastLogged,
       },
     });
   }

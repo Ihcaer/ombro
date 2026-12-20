@@ -1,11 +1,8 @@
 import { HttpInterceptorFn } from '@angular/common/http';
-import { MOCK_REGISTRY } from './mock-registry';
 import { delay, of } from 'rxjs';
+import { MOCK_REGISTRY } from './mock-registry';
 
 export const demoInterceptor: HttpInterceptorFn = (req, next) => {
-  console.log('Demo interceptor');
-  console.log(`[Demo mode] Intercepted request to: ${req.url}`);
-
   const match = MOCK_REGISTRY.find((mock) => {
     if (req.method !== mock.config.method) return false;
 
