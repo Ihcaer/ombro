@@ -49,7 +49,7 @@
         <!-- prettier-ignore -->
         <p>
           {{ result.message }}@if (result.showEntity) {
-            <a [routerLink]="getResourceLink(entityType,entityId)">{{ ' ' + getResourceName(entityType, entityId) }}</a>
+            {{ ' ' }}<a [routerLink]="getResourceLink(entityType,entityId)">{{ getResourceName(entityType, entityId) }}</a>
           }.
         </p>
       } @else {
