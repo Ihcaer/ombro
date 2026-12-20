@@ -1,9 +1,13 @@
-export const button = {
+import { ButtonDesignTokens } from '@primeuix/themes/types/button';
+
+export const button: ButtonDesignTokens = {
   root: {
     borderRadius: '{borderRadius.md}',
     gap: '{customPrimitive.spacing.2}',
     paddingX: '{customPrimitive.spacing.4}',
     paddingY: '{customPrimitive.spacing.2}',
+    fontSize: '0.875rem',
+    raisedShadow: '0 2px 4px 0 rgb(0 0 0 / 25%)',
   },
   colorScheme: {
     dark: {
@@ -74,5 +78,62 @@ export const button = {
         secondary: { color: '{customPrimitive.color.grey.300}' },
       },
     },
+  },
+  extend: {
+    colorScheme: {
+      dark: {
+        root: {
+          // [severity]="$any('neutral')"
+          neutral: {
+            background: '{customPrimitive.color.grey.300}',
+            color: '{customPrimitive.color.grey.700}',
+            borderColor: '{customPrimitive.color.grey.300}',
+
+            hoverBackground: '{customPrimitive.color.grey.300}',
+            hoverBorderColor: '{customPrimitive.color.grey.300}',
+
+            activeBackground: '{customPrimitive.color.grey.300}',
+            activeBorderColor: '{customPrimitive.color.grey.300}',
+          },
+        },
+        text: {
+          neutral: {
+            color: '{customPrimitive.color.grey.300}',
+            hoverBackground: '{customPrimitive.color.grey.700}',
+            activeBackground: '{customPrimitive.color.grey.600}',
+          },
+        },
+      },
+    },
+  },
+  css: (options) => {
+    const dt = options?.dt;
+    if (!dt) return '';
+    return `
+      .p-button-neutral {
+        background: ${dt('button.neutral.background')};
+        color: ${dt('button.neutral.color')};
+        border-color: ${dt('button.neutral.borderColor')};
+      }
+      .p-button-neutral:not(:disabled):hover {
+        background: ${dt('button.neutral.hoverBackground')};
+      }
+      .p-button-neutral:not(:disabled):active {
+        background: ${dt('button.neutral.activeBackground')};
+      }
+      .p-button-text.p-button-neutral {
+        background: transparent;
+        border-color: transparent;
+        color: ${dt('button.text.neutral.color')};
+      }
+      .p-button-text.p-button-neutral:not(:disabled):hover {
+        background: ${dt('button.text.neutral.hoverBackground')};
+        color: ${dt('button.text.neutral.color')};
+      }
+      .p-button-text.p-button-neutral:not(:disabled):active {
+        background: ${dt('button.text.neutral.activeBackground')};
+        color: ${dt('button.text.neutral.color')};
+      }
+    `;
   },
 } as const;

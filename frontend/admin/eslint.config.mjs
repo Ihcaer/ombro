@@ -36,6 +36,7 @@ export default [
               sourceTag: 'type:app',
               onlyDependOnLibsWithTags: [
                 'type:feature',
+                'type:widgets',
                 'type:ui',
                 'type:util',
                 'type:data-access',
@@ -43,6 +44,15 @@ export default [
             },
             {
               sourceTag: 'type:feature',
+              onlyDependOnLibsWithTags: [
+                'type:widgets',
+                'type:ui',
+                'type:util',
+                'type:data-access',
+              ],
+            },
+            {
+              sourceTag: 'type:widgets',
               onlyDependOnLibsWithTags: ['type:ui', 'type:util', 'type:data-access'],
             },
             {

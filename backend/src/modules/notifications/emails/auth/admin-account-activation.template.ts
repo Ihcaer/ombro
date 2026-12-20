@@ -1,4 +1,4 @@
-import { EmailBase, EmailOptions, EmailTemplateContent } from '../email-base';
+import { EmailBase, EmailOptions, EmailTemplateContent } from '../email-base.js';
 
 export class AdminAccountActivationTemplate extends EmailBase {
   protected options: EmailOptions;
@@ -15,7 +15,7 @@ export class AdminAccountActivationTemplate extends EmailBase {
 
     this.mediaDomain = inputMediaDomain;
     this.options = this.setOptions();
-    this.content = this.setContent(adminName, confirmAccountLink);
+    this.content = this.setContent(adminName.split(' ')[0], confirmAccountLink);
   }
 
   private setOptions(): EmailOptions {

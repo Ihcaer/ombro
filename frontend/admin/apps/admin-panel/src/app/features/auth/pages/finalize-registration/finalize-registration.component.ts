@@ -9,7 +9,7 @@ import {
 import { OneTimeTokenStore } from '@ombro/admin-panel/app/shared/data-access/one-time-token';
 import { AuthPageBase } from '../auth-page-base';
 import { ActivatedRoute } from '@angular/router';
-import { PASSWORD_STRENGTH_THRESHOLD } from '@ombro/admin-panel/app/core/tokens/security.tokens';
+import { PASSWORD_STRENGTH_THRESHOLD } from '@ombro/admin-auth';
 import { PasswordStrengthScore } from '@ombro/shared/utils/password-strength';
 import {
   forbiddenCharsValidator,
@@ -46,7 +46,7 @@ type FinalizeRegistrationForm = Partial<Record<RegistrationFormField, string>>;
     FormRoot,
     FormField,
   ],
-  providers: [OneTimeTokenStore, TranslocoRootScopeService],
+  providers: [OneTimeTokenStore],
   templateUrl: './finalize-registration.component.html',
   styles: `
     @use '../../styles/common.scss';

@@ -15,6 +15,7 @@ export default defineConfig({
       override: {
         useTypeOverInterfaces: true,
         enumGenerationType: 'union',
+        useDatesTransform: true,
         operationName(operation, route, verb) {
           if (operation.operationId) {
             return operation.operationId.split('_').pop() || operation.operationId;
@@ -22,6 +23,7 @@ export default defineConfig({
             return operation.operationId;
           }
         },
+        angular: { retrievalClient: 'both' },
       },
     },
   },

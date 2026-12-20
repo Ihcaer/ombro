@@ -1,10 +1,34 @@
 {
+  "entities": {
+    "admin": {
+      "privileges": {
+        "heading": "Privileges",
+        "keys": {
+          "ADMINS_MANAGE": "Team",
+          "FILE_MANAGE": "Files",
+          "BLOG_MANAGE": "Blog",
+          "SUPER_ADMIN": "Super Admin",
+          "OWNER": "Owner"
+        }
+      },
+      "verification": {
+        "heading": "Verification status",
+        "keys": {
+          "VERIFIED": "Verified",
+          "WAITING": "Awaiting verification",
+          "NON_VERIFIED": "Unverified"
+        }
+      },
+      "lastLogin": "Last sign-in"
+    }
+  },
   "actions": { "signOut": "Sign out" },
   "pages": {
     "dashboard": "Dashboard",
     "team": "Team",
     "files": "Files",
     "blog": "Blog",
+    "profile": "Profile",
     "account": "Account",
     "settings": "Settings"
   },
@@ -14,6 +38,21 @@
       "heading": "Session expired",
       "content": "Your session has expired for security reasons. You have been logged out to protect your data.",
       "buttons": { "primary": "Go to login" }
+    }
+  },
+  "auditLog": {
+    "labels": { "you": "You", "profileOwner": "Profile owner" },
+    "messages": {
+      "ADMIN": {
+        "actions": {
+          "CREATE": { "actor": "Added new account to system:", "entity": "Account created" }
+        },
+        "events": {
+          "ADMIN_ACCOUNT_CONFIRMED": "Account confirmed",
+          "PASSWORD_CHANGED": "Password changed",
+          "PASSWORD_RESET": "Password reset"
+        }
+      }
     }
   },
   "misc": {

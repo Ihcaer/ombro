@@ -1,16 +1,19 @@
 /* eslint-disable @typescript-eslint/unbound-method */
 import { Test, TestingModule } from '@nestjs/testing';
-import { AuthRefreshController } from './auth-refresh.controller';
-import { AuthService } from '@core/auth/services/auth/auth.service';
+import { AuthRefreshController } from './auth-refresh.controller.js';
+import { AuthService } from '@core/auth/services/auth/auth.service.js';
 import { Response } from 'express';
-import serverConfig from '@core/config/envs/server.config';
-import { createServerConfigMock } from '@mocks/config/server.config.mock';
-import { RefreshTokenWithAdmin } from '@core/auth/types/jwt.types';
-import { DEFAULT_ADMIN_PREFERENCES } from '@core/auth/auth.constants';
+import serverConfig from '@core/config/envs/server.config.js';
+import { createServerConfigMock } from '@mocks/config/server.config.mock.js';
+import { RefreshTokenWithAdmin } from '@core/auth/types/jwt.types.js';
+import { DEFAULT_ADMIN_PREFERENCES } from '@core/auth/auth.constants.js';
+import { RefreshTokenGuard } from '@core/auth/guards/refresh-token.guard.js';
+import { mockGuard } from '@shared/testing/mock-guard.js';
+import type { Mocked } from 'vitest';
 
 describe('AuthRefreshController', () => {
   let controller: AuthRefreshController;
-  let authService: jest.Mocked<AuthService>;
+  let authService: Mocked<AuthService>;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
@@ -19,18 +22,21 @@ describe('AuthRefreshController', () => {
         {
           provide: AuthService,
           useValue: {
-            loginWithRefreshToken: jest.fn(),
-            logout: jest.fn(),
+            loginWithRefreshToken: vi.fn(),
+            logout: vi.fn(),
           },
         },
         { provide: serverConfig.KEY, useValue: createServerConfigMock() },
       ],
-    }).compile();
+    })
+      .overrideGuard(RefreshTokenGuard)
+      .useValue(mockGuard())
+      .compile();
 
     controller = module.get<AuthRefreshController>(AuthRefreshController);
     authService = module.get(AuthService);
 
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe('.refreshTokens()', () => {
@@ -42,7 +48,7 @@ describe('AuthRefreshController', () => {
           refreshToken: 'refresh-token',
         } satisfies RefreshTokenWithAdmin,
       } as any;
-      const res = { cookie: jest.fn() } as unknown as Response;
+      const res = { cookie: vi.fn() } as unknown as Response;
 
       authService.loginWithRefreshToken.mockResolvedValue({
         adminData: {

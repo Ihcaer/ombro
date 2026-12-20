@@ -1,5 +1,6 @@
 export interface EnvConfig {
   readonly production: boolean;
+  readonly bypassAuth: boolean;
   readonly api: {
     readonly domain: string;
     readonly baseUrl: string;

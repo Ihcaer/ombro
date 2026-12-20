@@ -2,6 +2,7 @@
 import { defineConfig } from 'vite';
 import angular from '@analogjs/vite-plugin-angular';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
+import { resolve } from 'node:path';
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
@@ -12,6 +13,11 @@ export default defineConfig(() => ({
   //  plugins: [],
   // },
   resolve: { tsconfigPaths: true },
+  css: {
+    preprocessorOptions: {
+      scss: { loadPaths: [resolve(import.meta.dirname, '../../libs/themes/src/lib/utils/scss')] },
+    },
+  },
   test: {
     name: 'skema-admin-frontend',
     watch: false,

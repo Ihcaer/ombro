@@ -1,9 +1,9 @@
-import { AUTH_ROUTE_PREFIX } from '@core/auth/auth.constants';
-import { PublicController } from '@core/auth/decorators';
-import { ResetPasswordRequestDto } from '@core/auth/dto';
-import { ForgotPasswordRequestDto } from '@core/auth/dto/requests/forgot-password-request.dto';
-import { PasswordResetService } from '@core/auth/services/password-reset/password-reset.service';
-import { Body, HttpCode, Post } from '@nestjs/common';
+import { AUTH_ROUTE_PREFIX } from '@core/auth/auth.constants.js';
+import { PublicController } from '@core/auth/decorators/index.js';
+import { ResetPasswordRequestDto } from '@core/auth/dto/index.js';
+import { ForgotPasswordRequestDto } from '@core/auth/dto/requests/forgot-password-request.dto.js';
+import { PasswordResetService } from '@core/auth/services/password-reset/password-reset.service.js';
+import { Body, HttpCode, Patch, Post } from '@nestjs/common';
 import {
   ApiAcceptedResponse,
   ApiInternalServerErrorResponse,
@@ -11,7 +11,7 @@ import {
   ApiTags,
   ApiUnprocessableEntityResponse,
 } from '@nestjs/swagger';
-import { errorResponseExamples } from '@shared/swagger/error-response-examples.helper';
+import { errorResponseExamples } from '@shared/swagger/error-response-examples.helper.js';
 
 @ApiTags('AuthPasswordReset')
 @PublicController(AUTH_ROUTE_PREFIX, 'recovery')
@@ -34,7 +34,7 @@ export class PasswordResetController {
   /**
    * Resets password.
    */
-  @Post('reset')
+  @Patch('reset')
   @HttpCode(204)
   @ApiNoContentResponse({ description: 'Password reset' })
   @ApiUnprocessableEntityResponse({

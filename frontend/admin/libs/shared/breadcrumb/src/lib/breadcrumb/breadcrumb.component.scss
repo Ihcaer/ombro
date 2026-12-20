@@ -1,8 +1,8 @@
-$border: var(--p-custom-semantic-surface-panel-border-width)
-  var(--p-custom-semantic-surface-panel-border-style)
-  var(--p-custom-semantic-surface-panel-border-color);
+$border: var(--p-custom-semantic-surface-subtle-border-width)
+  var(--p-custom-semantic-surface-subtle-border-style)
+  var(--p-custom-semantic-surface-subtle-border-color);
 $fontSize: var(--p-custom-semantic-font-size-label-md);
-$bgBlur: blur(var(--p-custom-semantic-surface-panel-bg-blur));
+$bgBlur: blur(var(--p-custom-semantic-surface-subtle-bg-blur));
 
 :host ::ng-deep .p-breadcrumb {
   display: inline-flex;

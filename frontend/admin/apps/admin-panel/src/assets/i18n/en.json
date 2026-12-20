@@ -6,6 +6,7 @@
     "forms": {
       "labels": {
         "handleOrEmail": "Handle or email",
+        "currentPassword": "Current password",
         "newPassword": "New password",
         "repeatNewPassword": "Repeat new password",
         "newHandle": "New handle"
@@ -34,6 +35,7 @@
       }
     },
     "dialogs": { "languageChange": { "heading": "Selected language" } },
+    "date": { "today": "Today", "yesterday": "Yesterday" },
     "misc": {
       "loading": "Loading...",
       "mainPageLabel": "Panel home page"

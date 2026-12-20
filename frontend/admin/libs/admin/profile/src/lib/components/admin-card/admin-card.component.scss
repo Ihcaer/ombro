@@ -1,0 +1,9 @@
+@use 'functions';
+
+.label {
+  color: var(--p-text-color-muted);
+}
+
+.details-label {
+  font-size: functions.pxToRem(13px);
+}

@@ -1,0 +1,13 @@
+<div class="card flex flex-col gap-(--p-custom-primitive-spacing-4)">
+  @if (header(); as header) {
+    <header class="text-(--p-text-color-emphasis)">
+      <ng-container [ngTemplateOutlet]="header" />
+    </header>
+  }
+  <div><ng-content /></div>
+  @if (footer(); as footer) {
+    <footer class="text-(--p-text-color-muted)">
+      <ng-container [ngTemplateOutlet]="footer" />
+    </footer>
+  }
+</div>

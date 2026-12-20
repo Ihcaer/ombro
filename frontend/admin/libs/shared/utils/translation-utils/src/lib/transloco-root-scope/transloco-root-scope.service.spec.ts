@@ -7,7 +7,7 @@ describe('TranslocoRootScopeService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [TranslocoRootScopeService, provideDumbTranslocoForTests()],
+      providers: [provideDumbTranslocoForTests()],
     });
     service = TestBed.inject(TranslocoRootScopeService);
   });

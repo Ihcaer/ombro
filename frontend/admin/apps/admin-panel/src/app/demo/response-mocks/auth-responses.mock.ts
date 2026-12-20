@@ -1,14 +1,14 @@
-import { MockResponse } from '../mock-registry';
-import {
+import type {
   ConfirmAdminAccountFormFieldResponseDto,
   LoginResponseDto,
 } from '@ombro/shared/data-access/api-client';
+import type { MockResponse } from '../mock-registry';
+import { demoAccessToken, demoAdminId } from '../demo.constants';
 
-export const demoAccessToken = 'demo-token';
 const loginResponseBody: LoginResponseDto = {
   accessToken: demoAccessToken,
   adminData: {
-    id: 1,
+    id: demoAdminId,
     avatarUrl: null,
     displayName: 'Demo User',
     handleName: 'DemoAdmin123',

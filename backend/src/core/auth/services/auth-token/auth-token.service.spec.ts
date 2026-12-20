@@ -1,34 +1,37 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { AuthTokenService } from './auth-token.service';
+import { AuthTokenService } from './auth-token.service.js';
 import { JwtService } from '@nestjs/jwt';
-import { HashService } from '@shared/hash/hash.service';
-import { TokenExpirationContext } from '../../factories/token-expiration.factory';
-import { AccessJwtPayload, RefreshJwtPayload } from '../../types/jwt.types';
-import securityConfig from '@core/config/envs/security.config';
-import { createSecurityConfigMock } from '@mocks/config/security.config.mock';
-import { PrismaService } from '@core/database/prisma/prisma.service';
-import { AuthAdminRepository } from '@core/auth/auth-admin.repository';
+import { HashService } from '@shared/hash/hash.service.js';
+import { TokenExpirationContext } from '../../factories/token-expiration.factory.js';
+import { AccessJwtPayload, RefreshJwtPayload } from '../../types/jwt.types.js';
+import securityConfig from '@core/config/envs/security.config.js';
+import { createSecurityConfigMock } from '@mocks/config/security.config.mock.js';
+import { PrismaService } from '@core/database/prisma/prisma.service.js';
+import { AuthAdminRepository } from '@core/auth/auth-admin.repository.js';
+import type { Mocked } from 'vitest';
+import { AuthRefreshToken } from '@generated/prisma-client/client.js';
+import { randomUUID } from 'node:crypto';
 
 describe('AuthTokenService', () => {
   let service: AuthTokenService;
-  let jwtService: jest.Mocked<JwtService>;
-  // let hashService: jest.Mocked<HashService>;
-  // let authAdminRepository: jest.Mocked<AuthAdminRepository>;
-  // let prismaService: jest.Mocked<PrismaService>;
+  let jwtService: Mocked<JwtService>;
+  // let hashService: Mocked<HashService>;
+  // let authAdminRepository: Mocked<AuthAdminRepository>;
+  // let prismaService: Mocked<PrismaService>;
 
   beforeEach(async () => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         AuthTokenService,
-        { provide: JwtService, useValue: { signAsync: jest.fn() } },
+        { provide: JwtService, useValue: { signAsync: vi.fn() } },
         { provide: securityConfig.KEY, useValue: createSecurityConfigMock() },
-        { provide: HashService, useValue: { hash: jest.fn() } },
-        { provide: AuthAdminRepository, useValue: { deleteOneTimeTokenById: jest.fn() } },
+        { provide: HashService, useValue: { hash: vi.fn() } },
+        { provide: AuthAdminRepository, useValue: { deleteOneTimeTokenById: vi.fn() } },
         {
           provide: PrismaService,
-          useValue: { authOneTimeToken: { delete: jest.fn(), findUnique: jest.fn() } },
+          useValue: { authOneTimeToken: { delete: vi.fn(), findUnique: vi.fn() } },
         },
       ],
     }).compile();
@@ -41,6 +44,7 @@ describe('AuthTokenService', () => {
   });
 
   describe('.generateTokens()', () => {
+    let sessionId: AuthRefreshToken['sessionId'];
     let methodPayload: {
       accessJwtPayload: AccessJwtPayload;
       refreshJwtPayload: RefreshJwtPayload;
@@ -49,14 +53,16 @@ describe('AuthTokenService', () => {
     let jwtTokens: { accessToken: string; refreshToken: string };
 
     beforeEach(() => {
+      sessionId = randomUUID();
       methodPayload = {
         accessJwtPayload: {
           id: 1,
+          sessionId,
           privileges: 1,
           verification: 'VERIFIED',
           isActivated: true,
         },
-        refreshJwtPayload: { id: 1 },
+        refreshJwtPayload: { id: 1, sessionId },
         tokensExpiration: {
           now: new Date('2025-12-29T16:00:00Z'),
           accessExpiresAt: new Date('2025-12-29T17:00:00Z'),
