@@ -23,6 +23,7 @@ import { environment } from '../environments/environment.example';
 import { NoEvalTranslocoTranspiler } from '@ombro/shared/utils/translation-utils';
 import { apiPrefixInterceptor } from './core/interceptors/api-prefix/api-prefix.interceptor';
 import { AUTH_CONFIG } from '../../../../libs/admin/auth/src/lib/tokens/auth.token';
+import { demoInterceptor } from './demo/demo.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -33,7 +34,9 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(appRoutes, withComponentInputBinding()),
-    provideHttpClient(withInterceptors([...authInterceptors(), apiPrefixInterceptor])),
+    provideHttpClient(
+      withInterceptors([...authInterceptors(), apiPrefixInterceptor, demoInterceptor]),
+    ),
     providePrimeNG({
       theme: {
         preset: DefaultPreset,
