@@ -19,7 +19,7 @@ const panelRoutes: AppRoutes = [
     },
   },
   {
-    path: 'profile/:id',
+    path: PANEL_PATHS.ADMIN_PROFILE,
     providers: [provideTranslocoScope('panelProfile')],
     loadComponent: () => import('@ombro/admin-profile').then((m) => m.AdminProfilePageComponent),
     data: {

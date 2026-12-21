@@ -18,7 +18,7 @@
   <ul
     class="mt-(--p-custom-primitive-spacing-3) flex flex-col gap-(--p-custom-primitive-spacing-1)"
   >
-    @for (item of navItems; track $index) {
+    @for (item of navItems(); track $index) {
       <li>
         @if (item.path) {
           <a [routerLink]="item.path" class="menu-item item">
