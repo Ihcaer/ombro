@@ -1,6 +1,7 @@
 @let user = adminUserStore.user();
 @let handleName = user?.handleName || null;
 @let displayName = user?.displayName || null;
+@let adminId = user?.id || null;
 @let imageUrl = user?.avatarUrl || null;
 <button
   type="button"
@@ -13,6 +14,7 @@
 <app-profile-menu
   [displayName]="displayName"
   [handleName]="handleName"
+  [adminId]="adminId"
   (logoutButtonClicked)="authStore.logout()"
   popover="auto"
   id="profile-menu"

@@ -14,6 +14,6 @@ export const authGuard: CanActivateFn = (route, state) => {
   } else if (authConfig?.bypassAuth) {
     return true;
   } else {
-    return router.parseUrl(AUTH_PATH_SLUG + AUTH_PAGE_PATHS.LOGIN);
+    return router.parseUrl(`/${AUTH_PATH_SLUG}/${AUTH_PAGE_PATHS.LOGIN}`);
   }
 };
